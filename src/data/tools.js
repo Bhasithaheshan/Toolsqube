@@ -1,4 +1,4 @@
-// Aluth tool ekak danna: methana object ekak add karanna,
+﻿// Aluth tool ekak danna: methana object ekak add karanna,
 // ita passe public/scripts/<script> file eka hadanna.
 export const categories = [
   { slug: 'audio', name: 'Audio' },
@@ -29,7 +29,7 @@ export const baseTools = [
     category: 'audio',
     title: 'Audio Splitter',
     description: 'Cut an audio file into equal parts of any length. Free, runs in your browser.',
-    seoTitle: 'Audio Splitter Online – Split Audio into Equal Parts | Free',
+    seoTitle: 'Audio Splitter Online â€“ Split Audio into Equal Parts | Free',
     intro: 'Split a long recording, lecture or podcast into equal parts, for example one file every 5 minutes. It runs in your browser, so nothing is uploaded.',
     script: 'audio-splitter.js',
     howTo: [
@@ -48,7 +48,7 @@ export const baseTools = [
     category: 'audio',
     title: 'Audio Cutter',
     description: 'Cut audio at any time, or extract one section like 0:48 to 0:55. Free, runs in your browser.',
-    seoTitle: 'Audio Cutter Online – Trim, Split or Remove a Section | Free',
+    seoTitle: 'Audio Cutter Online â€“ Trim, Split or Remove a Section | Free',
     intro: 'Cut an audio file exactly where you want. Split it at any times, keep only one section, or remove a section and join the rest into one file.',
     script: 'audio-cutter.js',
     howTo: [
@@ -67,7 +67,7 @@ export const baseTools = [
     category: 'audio',
     title: 'Audio Joiner',
     description: 'Join several audio files into one. Reorder them and download. Free, runs in your browser.',
-    seoTitle: 'Audio Joiner Online – Merge Audio Files into One | Free',
+    seoTitle: 'Audio Joiner Online â€“ Merge Audio Files into One | Free',
     intro: 'Combine two or more audio files, like MP3, WAV or M4A, into a single file. Put them in the order you want, add a pause between them if you like, and download. Nothing is uploaded.',
     script: 'audio-joiner.js',
     howTo: [
@@ -88,7 +88,7 @@ export const baseTools = [
     preset: { mode: 'speed' },
     title: 'Audio Speed Changer',
     description: 'Speed up or slow down audio, with or without changing the pitch. Free, runs in your browser.',
-    seoTitle: 'Change Audio Speed Online – Speed Up or Slow Down Audio | Free',
+    seoTitle: 'Change Audio Speed Online â€“ Speed Up or Slow Down Audio | Free',
     intro: 'Make a recording faster or slower, from 0.25x to 4x. Keep the original pitch for lectures and speech, or let the pitch change like a tape. Nothing is uploaded.',
     howTo: [
       'Choose your audio file.',
@@ -108,7 +108,7 @@ export const baseTools = [
     preset: { mode: 'volume' },
     title: 'Audio Volume Booster',
     description: 'Make quiet audio louder, or lower the volume. Free, runs in your browser.',
-    seoTitle: 'Increase Audio Volume Online – Free Audio Volume Booster',
+    seoTitle: 'Increase Audio Volume Online â€“ Free Audio Volume Booster',
     intro: 'Make a quiet recording louder, or turn a loud one down. Choose a percentage, or let the tool find the loudest level that stays clean. Your file stays on your device.',
     howTo: [
       'Choose your audio file. The tool shows how loud its loudest point is.',
@@ -128,7 +128,7 @@ export const baseTools = [
     preset: { mode: 'fade' },
     title: 'Audio Fade In and Out',
     description: 'Add a smooth fade in and fade out to any audio file. Free, runs in your browser.',
-    seoTitle: 'Audio Fade In and Fade Out Online – Add Fades to Audio | Free',
+    seoTitle: 'Audio Fade In and Fade Out Online â€“ Add Fades to Audio | Free',
     intro: 'Start your audio gently and end it smoothly. Choose how many seconds to fade in and fade out, then download the result. Nothing is uploaded.',
     howTo: [
       'Choose your audio file.',
@@ -150,7 +150,7 @@ export const baseTools = [
     slug: 'bass-booster',
     title: 'Bass Booster',
     description: 'Boost the bass of any song or audio file and hear it live before you save. Free, runs in your browser.',
-    seoTitle: 'Bass Booster Online – Boost Bass in Any Song or Audio | Free',
+    seoTitle: 'Bass Booster Online â€“ Boost Bass in Any Song or Audio | Free',
     intro: 'Make a song hit harder. Raise the bass, hear the result live while you move the sliders, then save the boosted file. Your music never leaves your device.',
     howTo: [
       'Choose your song or audio file and press play.',
@@ -174,7 +174,7 @@ export const baseTools = [
     slug: 'increase-bass-in-song',
     title: 'Increase Bass in a Song',
     description: 'Add more bass to any song, MP3 or audio file. Free, runs in your browser.',
-    seoTitle: 'Increase Bass in a Song or MP3 Online – Free Bass Boost',
+    seoTitle: 'Increase Bass in a Song or MP3 Online â€“ Free Bass Boost',
     intro: 'Want more thump in a song? Upload it, raise the bass until it sounds right, and download the boosted version. It all happens in your browser.',
     howTo: [
       'Choose your song (MP3, WAV, M4A and more) and press play.',
@@ -194,7 +194,7 @@ export const baseTools = [
     slug: 'vocal-remover',
     title: 'Vocal Remover',
     description: 'Remove the vocals from a song to make a karaoke version, and hear it live. Free, runs in your browser.',
-    seoTitle: 'Vocal Remover Online – Remove Vocals from a Song (Karaoke Maker) | Free',
+    seoTitle: 'Vocal Remover Online â€“ Remove Vocals from a Song (Karaoke Maker) | Free',
     intro: 'Turn a song into a karaoke track. The tool removes the center voice and keeps the music. Listen live, then save the result. Your song never leaves your device.',
     howTo: [
       'Choose your song (a stereo MP3, WAV or M4A) and press play.',
@@ -215,7 +215,7 @@ export const baseTools = [
     slug: 'karaoke-maker',
     title: 'Karaoke Maker',
     description: 'Make a karaoke track from any stereo song by removing the vocals. Free, runs in your browser.',
-    seoTitle: 'Karaoke Maker Online – Make a Karaoke Track from Any Song | Free',
+    seoTitle: 'Karaoke Maker Online â€“ Make a Karaoke Track from Any Song | Free',
     intro: 'Want to sing along? Upload a song, remove the lead vocals and download an instrumental style karaoke version. It all happens in your browser.',
     howTo: [
       'Choose a stereo song and press play to preview.',
@@ -236,7 +236,7 @@ export const baseTools = [
     slug: 'silence-remover',
     title: 'Silence Remover',
     description: 'Cut the silent parts out of a recording to make it shorter. Free, runs in your browser.',
-    seoTitle: 'Silence Remover Online – Cut Silence from Audio | Free',
+    seoTitle: 'Silence Remover Online â€“ Cut Silence from Audio | Free',
     intro: 'Remove the long pauses from a lecture, voice note or recording. See exactly which parts will be cut, set how much silence to keep, and download a shorter file.',
     howTo: [
       'Choose your audio file. The waveform shows the silent parts in red.',
@@ -256,7 +256,7 @@ export const baseTools = [
     slug: 'remove-silence-from-audio',
     title: 'Remove Silence from Audio',
     description: 'Automatically remove silence and long pauses from any audio file. Free, runs in your browser.',
-    seoTitle: 'Remove Silence from Audio Online – Trim Pauses Automatically',
+    seoTitle: 'Remove Silence from Audio Online â€“ Trim Pauses Automatically',
     intro: 'Save time listening. Upload a recording and the tool finds and removes the silent gaps, so the audio gets shorter without losing any speech.',
     howTo: [
       'Choose your recording. Silent parts are marked in red on the waveform.',
@@ -276,7 +276,7 @@ export const baseTools = [
     slug: 'audio-converter',
     title: 'Audio Converter',
     description: 'Convert audio to MP3 or WAV, and pull the audio out of a video. Free, runs in your browser.',
-    seoTitle: 'Audio Converter Online – Convert to MP3 or WAV | Free',
+    seoTitle: 'Audio Converter Online â€“ Convert to MP3 or WAV | Free',
     intro: 'Convert an audio file to MP3 or WAV, or take the sound from a video. Choose the quality and download. Your file never leaves your device.',
     howTo: [
       'Choose your audio or video file.',
@@ -295,7 +295,7 @@ export const baseTools = [
     slug: 'wav-to-mp3',
     title: 'WAV to MP3 Converter',
     description: 'Convert WAV files to small MP3 files. Free, runs in your browser.',
-    seoTitle: 'WAV to MP3 Converter Online – Make WAV Files Smaller | Free',
+    seoTitle: 'WAV to MP3 Converter Online â€“ Make WAV Files Smaller | Free',
     intro: 'WAV files are big. Convert them to MP3 and save a lot of space, with quality you choose. It all happens in your browser.',
     howTo: [
       'Choose your WAV file.',
@@ -314,7 +314,7 @@ export const baseTools = [
     slug: 'mp4-to-mp3',
     title: 'MP4 to MP3 Converter',
     description: 'Take the audio from an MP4 video and save it as MP3. Free, runs in your browser.',
-    seoTitle: 'MP4 to MP3 Converter Online – Extract Audio from Video | Free',
+    seoTitle: 'MP4 to MP3 Converter Online â€“ Extract Audio from Video | Free',
     intro: 'Turn a video into an MP3. The tool takes the sound from your MP4 video and saves it as an audio file. Your video is not uploaded.',
     howTo: [
       'Choose your MP4 video file.',
@@ -333,7 +333,7 @@ export const baseTools = [
     slug: 'voice-recorder',
     title: 'Voice Recorder',
     description: 'Record your voice with the microphone and save it as MP3 or WAV. Free, runs in your browser.',
-    seoTitle: 'Online Voice Recorder – Record Audio from Your Microphone | Free',
+    seoTitle: 'Online Voice Recorder â€“ Record Audio from Your Microphone | Free',
     intro: 'Record your voice or any sound with your microphone, listen to it, and save it as MP3 or WAV. The recording stays on your device.',
     howTo: [
       'Click Start recording and allow the microphone when your browser asks.',
@@ -352,7 +352,7 @@ export const baseTools = [
     slug: 'ringtone-maker',
     title: 'Ringtone Maker',
     description: 'Cut the best part of a song and save it as a ringtone. Free, runs in your browser.',
-    seoTitle: 'Ringtone Maker – Make a Free Ringtone from Any Song | Online',
+    seoTitle: 'Ringtone Maker â€“ Make a Free Ringtone from Any Song | Online',
     intro: 'Pick your favorite part of a song, add a fade and download it as a ringtone. Your music stays on your device.',
     howTo: [
       'Choose a song and click the waveform to pick where the ringtone starts.',
@@ -371,7 +371,7 @@ export const baseTools = [
     slug: 'audio-reverser',
     title: 'Audio Reverser',
     description: 'Play any audio backwards. Reverse a sound, voice or song. Free, runs in your browser.',
-    seoTitle: 'Reverse Audio Online – Play Any Sound Backwards | Free',
+    seoTitle: 'Reverse Audio Online â€“ Play Any Sound Backwards | Free',
     intro: 'Reverse a sound, voice or song so it plays backwards. Download the result as MP3 or WAV. Nothing is uploaded.',
     howTo: [
       'Choose your audio file.',
@@ -390,7 +390,7 @@ export const baseTools = [
     slug: 'audio-looper',
     title: 'Audio Looper',
     description: 'Repeat any audio or a part of it many times. Free, runs in your browser.',
-    seoTitle: 'Audio Looper Online – Loop Any Audio or Song | Free',
+    seoTitle: 'Audio Looper Online â€“ Loop Any Audio or Song | Free',
     intro: 'Repeat a sound, beat or part of a song as many times as you like and download the long version. Everything runs in your browser.',
     howTo: [
       'Choose your audio file.',
@@ -409,7 +409,7 @@ export const baseTools = [
     slug: 'audio-mixer',
     title: 'Audio Mixer',
     description: 'Mix two audio tracks together, like a voice with background music. Free, runs in your browser.',
-    seoTitle: 'Audio Mixer Online – Mix Two Audio Tracks Together | Free',
+    seoTitle: 'Audio Mixer Online â€“ Mix Two Audio Tracks Together | Free',
     intro: 'Combine two audio files into one. Set the volume of each, choose when the second starts, and download the mix. Your files never leave your device.',
     howTo: [
       'Choose track 1 (like your voice) and track 2 (like music).',
@@ -428,7 +428,7 @@ export const baseTools = [
     slug: 'slowed-reverb-maker',
     title: 'Slowed + Reverb Maker',
     description: 'Slow down any song and add reverb, and hear it live before you save. Free, runs in your browser.',
-    seoTitle: 'Slowed + Reverb Maker Online – Make Slowed and Reverb Songs | Free',
+    seoTitle: 'Slowed + Reverb Maker Online â€“ Make Slowed and Reverb Songs | Free',
     intro: 'Turn any song into a slowed and reverb version. Choose the speed and the room size, listen live while you adjust, then save it as MP3 or WAV. Your song never leaves your device.',
     howTo: [
       'Choose your song and press play.',
@@ -448,7 +448,7 @@ export const baseTools = [
     slug: 'add-reverb-to-audio',
     title: 'Add Reverb to Audio',
     description: 'Add reverb to any song or voice recording. Free, runs in your browser.',
-    seoTitle: 'Add Reverb to Audio Online – Free Reverb Effect for Songs and Voice',
+    seoTitle: 'Add Reverb to Audio Online â€“ Free Reverb Effect for Songs and Voice',
     intro: 'Make a song or voice recording sound bigger with reverb. Choose a small room, a hall or a cathedral, hear it live and download the result. Set the speed to 100 percent to keep the original tempo.',
     howTo: [
       'Choose your audio file and press play.',
@@ -468,7 +468,7 @@ export const baseTools = [
     slug: 'slow-down-song',
     title: 'Slow Down a Song',
     description: 'Make any song slower, with a deeper sound. Free, runs in your browser.',
-    seoTitle: 'Slow Down a Song Online – Make Music Slower | Free',
+    seoTitle: 'Slow Down a Song Online â€“ Make Music Slower | Free',
     intro: 'Slow down a song to learn it, practice along, or get the slowed sound. Choose how slow, hear it live, and download. The reverb can be set to zero.',
     howTo: [
       'Choose your song and press play.',
@@ -488,7 +488,7 @@ export const baseTools = [
     slug: 'image-resizer',
     title: 'Image Resizer',
     description: 'Resize photos by pixels, percent or file size. Many images at once. Free, runs in your browser.',
-    seoTitle: 'Image Resizer Online – Resize Photos by Pixels, Percent or KB | Free',
+    seoTitle: 'Image Resizer Online â€“ Resize Photos by Pixels, Percent or KB | Free',
     intro: 'Change the size of your pictures. Set the width and height, a percent, or the file size you need. Resize many images at once and download them as a ZIP. Nothing is uploaded.',
     howTo: [
       'Choose your images.',
@@ -508,7 +508,7 @@ export const baseTools = [
     slug: 'resize-image-in-kb',
     title: 'Resize Image in KB',
     description: 'Make a photo smaller than a file size in KB, like 50 KB or 100 KB. Free, runs in your browser.',
-    seoTitle: 'Resize Image in KB Online – Reduce Photo Size to 20KB, 50KB, 100KB | Free',
+    seoTitle: 'Resize Image in KB Online â€“ Reduce Photo Size to 20KB, 50KB, 100KB | Free',
     intro: 'Forms and websites often ask for a photo under 50 KB or 100 KB. Type the size you need and the picture is made to fit. Your image never leaves your device.',
     howTo: [
       'Choose your image.',
@@ -528,7 +528,7 @@ export const baseTools = [
     slug: 'resize-image-in-pixels',
     title: 'Resize Image in Pixels',
     description: 'Set the exact width and height of a picture in pixels. Free, runs in your browser.',
-    seoTitle: 'Resize Image in Pixels Online – Change Width and Height | Free',
+    seoTitle: 'Resize Image in Pixels Online â€“ Change Width and Height | Free',
     intro: 'Set the exact width and height you need, keep the proportions or crop to fill, and use ready sizes for Instagram, Facebook and YouTube. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -548,7 +548,7 @@ export const baseTools = [
     slug: 'image-converter',
     title: 'Image Converter',
     description: 'Convert images between JPG, PNG and WebP. Many at once. Free, runs in your browser.',
-    seoTitle: 'Image Converter Online – Convert JPG, PNG and WebP | Free',
+    seoTitle: 'Image Converter Online â€“ Convert JPG, PNG and WebP | Free',
     intro: 'Convert pictures between JPG, PNG and WebP. Convert many at once and download them as a ZIP. Your images never leave your device.',
     howTo: [
       'Choose your images.',
@@ -568,7 +568,7 @@ export const baseTools = [
     slug: 'png-to-jpg',
     title: 'PNG to JPG',
     description: 'Convert PNG images to JPG online. Free, runs in your browser.',
-    seoTitle: 'PNG to JPG Converter Online – Convert PNG to JPG Free',
+    seoTitle: 'PNG to JPG Converter Online â€“ Convert PNG to JPG Free',
     intro: 'Turn PNG pictures into JPG files in a click. Convert many at once. Nothing is uploaded.',
     howTo: [
       'Choose your PNG images.',
@@ -588,7 +588,7 @@ export const baseTools = [
     slug: 'jpg-to-png',
     title: 'JPG to PNG',
     description: 'Convert JPG images to PNG online. Free, runs in your browser.',
-    seoTitle: 'JPG to PNG Converter Online – Convert JPG to PNG Free',
+    seoTitle: 'JPG to PNG Converter Online â€“ Convert JPG to PNG Free',
     intro: 'Turn JPG pictures into PNG files in a click. Convert many at once. Nothing is uploaded.',
     howTo: [
       'Choose your JPG images.',
@@ -608,7 +608,7 @@ export const baseTools = [
     slug: 'webp-to-jpg',
     title: 'WebP to JPG',
     description: 'Convert WebP images to JPG online. Free, runs in your browser.',
-    seoTitle: 'WebP to JPG Converter Online – Convert WebP to JPG Free',
+    seoTitle: 'WebP to JPG Converter Online â€“ Convert WebP to JPG Free',
     intro: 'Turn WebP pictures into JPG files in a click. Convert many at once. Nothing is uploaded.',
     howTo: [
       'Choose your WebP images.',
@@ -628,7 +628,7 @@ export const baseTools = [
     slug: 'jpg-to-webp',
     title: 'JPG to WebP',
     description: 'Convert JPG images to WEBP online. Free, runs in your browser.',
-    seoTitle: 'JPG to WebP Converter Online – Convert JPG to WebP Free',
+    seoTitle: 'JPG to WebP Converter Online â€“ Convert JPG to WebP Free',
     intro: 'Turn JPG pictures into WEBP files in a click. Convert many at once. Nothing is uploaded.',
     howTo: [
       'Choose your JPG images.',
@@ -648,7 +648,7 @@ export const baseTools = [
     slug: 'webp-to-png',
     title: 'WebP to PNG',
     description: 'Convert WebP images to PNG online. Free, runs in your browser.',
-    seoTitle: 'WebP to PNG Converter Online – Convert WebP to PNG Free',
+    seoTitle: 'WebP to PNG Converter Online â€“ Convert WebP to PNG Free',
     intro: 'Turn WebP pictures into PNG files in a click. Convert many at once. Nothing is uploaded.',
     howTo: [
       'Choose your WebP images.',
@@ -668,7 +668,7 @@ export const baseTools = [
     slug: 'passport-photo-maker',
     title: 'Passport Photo Maker',
     description: 'Make a passport or ID photo at the right size and file size, with a print sheet. Free, runs in your browser.',
-    seoTitle: 'Passport Size Photo Maker Online – 35x45 mm, 2x2 inch, Print Sheet | Free',
+    seoTitle: 'Passport Size Photo Maker Online â€“ 35x45 mm, 2x2 inch, Print Sheet | Free',
     intro: 'Make a passport, visa or ID photo at the exact size. Move and zoom your photo, choose the size and the file size limit, then print many copies on one sheet. Your photo never leaves your device.',
     howTo: [
       'Choose a clear, front-facing photo with a plain background.',
@@ -688,7 +688,7 @@ export const baseTools = [
     slug: 'passport-size-photo',
     title: 'Passport Size Photo',
     description: 'Cut a passport size photo from any picture. Free, runs in your browser.',
-    seoTitle: 'Passport Size Photo Online – Make 35x45 mm and 2x2 Inch Photos | Free',
+    seoTitle: 'Passport Size Photo Online â€“ Make 35x45 mm and 2x2 Inch Photos | Free',
     intro: 'Need passport size photos? Crop your picture to 35 x 45 mm or 2 x 2 inch, set the file size and print many on one sheet. Nothing is uploaded.',
     howTo: [
       'Choose your photo.',
@@ -707,7 +707,7 @@ export const baseTools = [
     slug: 'crop-image',
     title: 'Crop Image',
     description: 'Crop a picture to any shape or a set ratio like 1:1 or 16:9. Free, runs in your browser.',
-    seoTitle: 'Crop Image Online – Crop Photos to Any Size or Ratio | Free',
+    seoTitle: 'Crop Image Online â€“ Crop Photos to Any Size or Ratio | Free',
     intro: 'Cut the part of the picture you want. Drag the box, or lock the shape to 1:1, 4:3, 16:9 and more. Your image never leaves your device.',
     howTo: [
       'Choose your image.',
@@ -726,7 +726,7 @@ export const baseTools = [
     slug: 'circle-crop-image',
     title: 'Circle Crop',
     description: 'Crop a photo into a circle for a profile picture. Free, runs in your browser.',
-    seoTitle: 'Circle Crop Image Online – Make a Round Profile Picture | Free',
+    seoTitle: 'Circle Crop Image Online â€“ Make a Round Profile Picture | Free',
     intro: 'Make a round profile picture. Move and zoom your photo inside a circle, add a ring if you like, and save it with see-through corners. Nothing is uploaded.',
     howTo: [
       'Choose your photo.',
@@ -745,7 +745,7 @@ export const baseTools = [
     slug: 'crop-image-to-circle',
     title: 'Crop Image to Circle',
     description: 'Turn any picture into a circle. Free, runs in your browser.',
-    seoTitle: 'Crop Image to Circle Online – Round Photo Maker | Free',
+    seoTitle: 'Crop Image to Circle Online â€“ Round Photo Maker | Free',
     intro: 'Crop any picture into a perfect circle in your browser and download it as a PNG with see-through corners.',
     howTo: [
       'Choose your picture.',
@@ -764,7 +764,7 @@ export const baseTools = [
     slug: 'rotate-flip-image',
     title: 'Rotate and Flip Image',
     description: 'Rotate a picture by 90 degrees or any angle, and flip it. Free, runs in your browser.',
-    seoTitle: 'Rotate Image Online – Rotate or Flip Photos 90, 180 or Any Angle | Free',
+    seoTitle: 'Rotate Image Online â€“ Rotate or Flip Photos 90, 180 or Any Angle | Free',
     intro: 'Turn a picture the right way up, flip it, or tilt it to any angle with the slider. See the result before you save. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -783,7 +783,7 @@ export const baseTools = [
     slug: 'flip-image',
     title: 'Flip Image',
     description: 'Mirror a picture left to right or top to bottom. Free, runs in your browser.',
-    seoTitle: 'Flip Image Online – Mirror a Photo Horizontally or Vertically | Free',
+    seoTitle: 'Flip Image Online â€“ Mirror a Photo Horizontally or Vertically | Free',
     intro: 'Mirror a picture left to right or upside down in one click and download it. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -802,7 +802,7 @@ export const baseTools = [
     slug: 'add-watermark-to-image',
     title: 'Add Watermark to Image',
     description: 'Put text or a logo on a photo. Drag, resize and rotate it. Free, runs in your browser.',
-    seoTitle: 'Add Watermark to Image Online – Text or Logo on Photos | Free',
+    seoTitle: 'Add Watermark to Image Online â€“ Text or Logo on Photos | Free',
     intro: 'Protect your photos with your name or logo. Drag each watermark where you want it, resize and rotate it, repeat it across the picture and save. Your images never leave your device.',
     howTo: [
       'Choose your image.',
@@ -822,7 +822,7 @@ export const baseTools = [
     slug: 'blur-image',
     title: 'Blur or Pixelate Image',
     description: 'Hide faces, number plates and private details by blurring, pixelating or covering them. Free, runs in your browser.',
-    seoTitle: 'Blur Image Online – Blur, Pixelate or Hide Parts of a Photo | Free',
+    seoTitle: 'Blur Image Online â€“ Blur, Pixelate or Hide Parts of a Photo | Free',
     intro: 'Hide faces, number plates, addresses or any private detail. Draw over the part, choose blur, pixelate or a black box, and save. Your picture never leaves your device.',
     howTo: [
       'Choose your image.',
@@ -841,7 +841,7 @@ export const baseTools = [
     slug: 'pixelate-image',
     title: 'Pixelate Image',
     description: 'Pixelate parts of a picture to hide them. Free, runs in your browser.',
-    seoTitle: 'Pixelate Image Online – Mosaic Part of a Photo | Free',
+    seoTitle: 'Pixelate Image Online â€“ Mosaic Part of a Photo | Free',
     intro: 'Cover faces and details with a pixel mosaic. Draw the area, set the strength and save. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -860,7 +860,7 @@ export const baseTools = [
     slug: 'add-border-to-image',
     title: 'Add Border to Image',
     description: 'Add a frame or a polaroid border to a photo. Free, runs in your browser.',
-    seoTitle: 'Add Border to Image Online – Frame Photos with a Border | Free',
+    seoTitle: 'Add Border to Image Online â€“ Frame Photos with a Border | Free',
     intro: 'Put a border around your picture. Choose a plain frame, a double line or a polaroid style with a caption, pick the color and save. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -879,7 +879,7 @@ export const baseTools = [
     slug: 'round-image-corners',
     title: 'Round Image Corners',
     description: 'Round the corners of any picture. Free, runs in your browser.',
-    seoTitle: 'Round Image Corners Online – Make Rounded Corner Photos | Free',
+    seoTitle: 'Round Image Corners Online â€“ Make Rounded Corner Photos | Free',
     intro: 'Give a picture smooth, rounded corners, or turn it into a circle. Add a border if you like, and save it with see-through corners. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -898,7 +898,7 @@ export const baseTools = [
     slug: 'add-text-to-image',
     title: 'Add Text to Image',
     description: 'Write text on a photo. Choose the font, color, outline and shadow. Free, runs in your browser.',
-    seoTitle: 'Add Text to Image Online – Write on Photos with Any Font | Free',
+    seoTitle: 'Add Text to Image Online â€“ Write on Photos with Any Font | Free',
     intro: 'Put your own words on a photo. Drag the text where you want it, choose the font, color, outline and shadow, and save the picture. Nothing is uploaded.',
     howTo: [
       'Choose your image. A line of text is added for you.',
@@ -918,7 +918,7 @@ export const baseTools = [
     slug: 'meme-maker',
     title: 'Meme Maker',
     description: 'Make a meme from ready templates or your own picture. Save your own templates. Free, runs in your browser.',
-    seoTitle: 'Meme Maker Online – Free Meme Templates and Your Own Pictures',
+    seoTitle: 'Meme Maker Online â€“ Free Meme Templates and Your Own Pictures',
     intro: 'Make a meme from a ready layout or your own picture. Type your words, move them where you like, and save. Keep your own template pictures in this browser for next time. Nothing is uploaded.',
     howTo: [
       'Pick a template, or choose your own picture. Caption on top adds a white strip above your picture.',
@@ -939,7 +939,7 @@ export const baseTools = [
     slug: 'meme-templates',
     title: 'Meme Templates',
     description: 'Ready meme layouts you can fill with your own words, plus your own saved templates. Free, runs in your browser.',
-    seoTitle: 'Meme Templates Online – Free Layouts to Type Your Own Words',
+    seoTitle: 'Meme Templates Online â€“ Free Layouts to Type Your Own Words',
     intro: 'Start from a ready meme layout like two choices, before and after, four panels, levels or versus. Type your words, and save your own template pictures to use again.',
     howTo: [
       'Pick a template, or choose your own picture. Caption on top adds a white strip above your picture.',
@@ -960,7 +960,7 @@ export const baseTools = [
     slug: 'meme-generator',
     title: 'Meme Generator',
     description: 'Create a meme with top and bottom text or a template. Free, runs in your browser.',
-    seoTitle: 'Meme Generator Online – Top and Bottom Text, Templates | Free',
+    seoTitle: 'Meme Generator Online â€“ Top and Bottom Text, Templates | Free',
     intro: 'Generate a meme in seconds. Use your own picture with top and bottom text, or start from a template. Your picture never leaves your device.',
     howTo: [
       'Pick a template, or choose your own picture. Caption on top adds a white strip above your picture.',
@@ -981,7 +981,7 @@ export const baseTools = [
     slug: 'image-splitter',
     title: 'Image Splitter',
     description: 'Cut a picture into a grid of pieces, like 3 x 3 for an Instagram grid. Free, runs in your browser.',
-    seoTitle: 'Image Splitter Online – Split a Picture into a Grid | Free',
+    seoTitle: 'Image Splitter Online â€“ Split a Picture into a Grid | Free',
     intro: 'Cut one picture into equal pieces. Choose the rows and columns, or the size of each piece, and download them one by one or as a ZIP. Perfect for Instagram grids. Nothing is uploaded.',
     howTo: [
       'Choose your picture.',
@@ -1000,7 +1000,7 @@ export const baseTools = [
     slug: 'instagram-grid-maker',
     title: 'Instagram Grid Maker',
     description: 'Split a photo into 3 x 3 or 3 x 1 pieces for a profile grid. Free, runs in your browser.',
-    seoTitle: 'Instagram Grid Maker Online – Split a Photo for Your Profile | Free',
+    seoTitle: 'Instagram Grid Maker Online â€“ Split a Photo for Your Profile | Free',
     intro: 'Make a big picture across your Instagram profile. Split it into a 3 x 3 or 3 x 1 grid and post the pieces in order. Nothing is uploaded.',
     howTo: [
       'Choose a photo, ideally a square or wide one.',
@@ -1019,7 +1019,7 @@ export const baseTools = [
     slug: 'merge-images',
     title: 'Merge Images',
     description: 'Join several pictures into one, side by side, stacked or in a grid. Free, runs in your browser.',
-    seoTitle: 'Merge Images Online – Combine Photos into One Picture | Free',
+    seoTitle: 'Merge Images Online â€“ Combine Photos into One Picture | Free',
     intro: 'Put two or more pictures together in a row, a column or a grid. Set the gap and the background color, then save one picture. Your images never leave your device.',
     howTo: [
       'Choose your images and put them in order. Drag the rows or use the arrows.',
@@ -1038,7 +1038,7 @@ export const baseTools = [
     slug: 'join-images-together',
     title: 'Join Images Together',
     description: 'Put pictures next to each other or one below the other. Free, runs in your browser.',
-    seoTitle: 'Join Images Together Online – Put Photos Side by Side | Free',
+    seoTitle: 'Join Images Together Online â€“ Put Photos Side by Side | Free',
     intro: 'Join your pictures into a single image in a few clicks. Nothing is uploaded.',
     howTo: [
       'Choose two or more pictures.',
@@ -1057,7 +1057,7 @@ export const baseTools = [
     slug: 'photo-collage-maker',
     title: 'Photo Collage Maker',
     description: 'Make a photo collage from ready layouts for Instagram, stories and prints. Free, runs in your browser.',
-    seoTitle: 'Photo Collage Maker Online – Free Collages with Layouts | Free',
+    seoTitle: 'Photo Collage Maker Online â€“ Free Collages with Layouts | Free',
     intro: 'Put your photos into a nice layout. Pick a template, add your pictures, move and zoom each one inside its box, and save a collage for Instagram, a story or a print. Nothing is uploaded.',
     howTo: [
       'Pick a layout and the shape of the collage.',
@@ -1076,7 +1076,7 @@ export const baseTools = [
     slug: 'make-background-transparent',
     title: 'Make Background Transparent',
     description: 'Remove a plain background color, like white, from a picture. Free, runs in your browser.',
-    seoTitle: 'Make Image Background Transparent Online – Remove White Background | Free',
+    seoTitle: 'Make Image Background Transparent Online â€“ Remove White Background | Free',
     intro: 'Remove a plain background from a logo, signature or drawing and save it as a see-through PNG. Pick the color, set how close it must be and see the result as you go. Nothing is uploaded.',
     howTo: [
       'Choose your image. The corner color is picked for you.',
@@ -1095,7 +1095,7 @@ export const baseTools = [
     slug: 'remove-white-background',
     title: 'Remove White Background',
     description: 'Turn the white background of a picture see-through. Free, runs in your browser.',
-    seoTitle: 'Remove White Background from Image Online – Transparent PNG | Free',
+    seoTitle: 'Remove White Background from Image Online â€“ Transparent PNG | Free',
     intro: 'Make the white background of a logo or signature see-through in seconds. Save it as a PNG you can place on any color. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -1114,7 +1114,7 @@ export const baseTools = [
     slug: 'favicon-generator',
     title: 'Favicon Generator',
     description: 'Make favicon.ico and all icon sizes for your website from any picture. Free, runs in your browser.',
-    seoTitle: 'Favicon Generator Online – Make favicon.ico and App Icons | Free',
+    seoTitle: 'Favicon Generator Online â€“ Make favicon.ico and App Icons | Free',
     intro: 'Turn your logo into everything a website needs: favicon.ico, the Apple touch icon, Android icons and the manifest file, with the code to paste. Your picture never leaves your device.',
     howTo: [
       'Choose your logo or picture. Move and zoom it to fit the square.',
@@ -1133,7 +1133,7 @@ export const baseTools = [
     slug: 'png-to-ico',
     title: 'PNG to ICO Converter',
     description: 'Convert a PNG picture to a .ico icon file. Free, runs in your browser.',
-    seoTitle: 'PNG to ICO Converter Online – Make favicon.ico from a PNG | Free',
+    seoTitle: 'PNG to ICO Converter Online â€“ Make favicon.ico from a PNG | Free',
     intro: 'Convert a PNG, JPG or SVG into a .ico file with 16, 32 and 48 px icons, plus the other icon sizes websites need. Nothing is uploaded.',
     howTo: [
       'Choose your PNG picture.',
@@ -1152,7 +1152,7 @@ export const baseTools = [
     slug: 'photo-editor',
     title: 'Photo Editor',
     description: 'Edit photos with filters, brightness, contrast, color and more. Free, runs in your browser.',
-    seoTitle: 'Photo Editor Online – Filters, Brightness, Contrast and More | Free',
+    seoTitle: 'Photo Editor Online â€“ Filters, Brightness, Contrast and More | Free',
     intro: 'Improve a photo in seconds. Pick a look like black and white, sepia or vintage, then fine tune brightness, contrast, color, sharpness and more while you see the result. Your photo never leaves your device.',
     howTo: [
       'Choose your photo.',
@@ -1172,7 +1172,7 @@ export const baseTools = [
     slug: 'image-to-black-and-white',
     title: 'Image to Black and White',
     description: 'Turn any color photo into black and white in one click Free, runs in your browser..',
-    seoTitle: 'Convert Image to Black and White Online – Free Photo Filter',
+    seoTitle: 'Convert Image to Black and White Online â€“ Free Photo Filter',
     intro: 'Turn any color photo into black and white in one click. Adjust the contrast if you like and download it. Nothing is uploaded.',
     howTo: [
       'Choose your photo. The image to black and white look is already applied.',
@@ -1192,7 +1192,7 @@ export const baseTools = [
     slug: 'invert-image-colors',
     title: 'Invert Image Colors',
     description: 'Flip every color of a picture to its opposite, like a photo negative, and download the result Free, runs in your browser..',
-    seoTitle: 'Invert Image Colors Online – Make a Negative of Any Photo',
+    seoTitle: 'Invert Image Colors Online â€“ Make a Negative of Any Photo',
     intro: 'Flip every color of a picture to its opposite, like a photo negative, and download the result. Nothing is uploaded.',
     howTo: [
       'Choose your photo. The invert image colors look is already applied.',
@@ -1212,7 +1212,7 @@ export const baseTools = [
     slug: 'sepia-filter',
     title: 'Sepia Filter',
     description: 'Give a photo a warm, old-fashioned sepia tone and fine tune how strong it is Free, runs in your browser..',
-    seoTitle: 'Sepia Filter Online – Give Photos an Old Brown Tone',
+    seoTitle: 'Sepia Filter Online â€“ Give Photos an Old Brown Tone',
     intro: 'Give a photo a warm, old-fashioned sepia tone and fine tune how strong it is. Nothing is uploaded.',
     howTo: [
       'Choose your photo. The sepia filter look is already applied.',
@@ -1232,7 +1232,7 @@ export const baseTools = [
     slug: 'brighten-image',
     title: 'Brighten Image',
     description: 'Make a dark photo brighter, then adjust exposure, contrast and warmth until it looks right Free, runs in your browser..',
-    seoTitle: 'Brighten a Dark Photo Online – Free Photo Brightness Tool',
+    seoTitle: 'Brighten a Dark Photo Online â€“ Free Photo Brightness Tool',
     intro: 'Make a dark photo brighter, then adjust exposure, contrast and warmth until it looks right. Nothing is uploaded.',
     howTo: [
       'Choose your photo. The brighten image look is already applied.',
@@ -1252,7 +1252,7 @@ export const baseTools = [
     slug: 'exif-viewer-remover',
     title: 'EXIF Viewer and Remover',
     description: 'See the hidden details of a photo, like the camera, date and location, and remove them. Free, runs in your browser.',
-    seoTitle: 'EXIF Viewer and Remover Online – See and Delete Photo Location Data | Free',
+    seoTitle: 'EXIF Viewer and Remover Online â€“ See and Delete Photo Location Data | Free',
     intro: 'See what your photo says about you: the camera, the date, the settings and the location. Then remove it all before you share the picture. Your photos never leave your device.',
     howTo: [
       'Choose one or many photos. The hidden details of each one are shown.',
@@ -1272,7 +1272,7 @@ export const baseTools = [
     slug: 'remove-exif-data',
     title: 'Remove EXIF Data from Photos',
     description: 'Delete EXIF data and metadata from photos. Free, runs in your browser.',
-    seoTitle: 'Remove EXIF Data from Photos Online – Delete Metadata | Free',
+    seoTitle: 'Remove EXIF Data from Photos Online â€“ Delete Metadata | Free',
     intro: 'Strip the EXIF data from your photos so they do not show your camera, date or location. JPG files are cleaned without losing any quality.',
     howTo: [
       'Choose your photos.',
@@ -1292,7 +1292,7 @@ export const baseTools = [
     slug: 'remove-gps-from-photo',
     title: 'Remove GPS Location from Photo',
     description: 'Take the location out of a photo before you share it. Free, runs in your browser.',
-    seoTitle: 'Remove GPS Location from Photo Online – Protect Your Privacy | Free',
+    seoTitle: 'Remove GPS Location from Photo Online â€“ Protect Your Privacy | Free',
     intro: 'Photos from a phone often carry the place where they were taken. Check your photo, and remove the location with one click. Nothing is uploaded.',
     howTo: [
       'Choose your photo. A warning appears if it shows a location.',
@@ -1312,7 +1312,7 @@ export const baseTools = [
     slug: 'image-info',
     title: 'Image Info',
     description: 'See the size, format, resolution and details of any picture. Free, runs in your browser.',
-    seoTitle: 'Image Info and Resolution Checker Online – Size, DPI, Format | Free',
+    seoTitle: 'Image Info and Resolution Checker Online â€“ Size, DPI, Format | Free',
     intro: 'Check a picture in a second: its size in pixels, file size, format, shape, resolution in dpi, print size, see-through parts and camera details. It is checked on your device.',
     howTo: [
       'Choose your image.',
@@ -1331,7 +1331,7 @@ export const baseTools = [
     slug: 'image-resolution-checker',
     title: 'Image Resolution Checker',
     description: 'Check the resolution and size of a picture. Free, runs in your browser.',
-    seoTitle: 'Image Resolution Checker Online – Width, Height and DPI | Free',
+    seoTitle: 'Image Resolution Checker Online â€“ Width, Height and DPI | Free',
     intro: 'Find out the width, height and resolution of a picture, and how large it can be printed. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -1350,7 +1350,7 @@ export const baseTools = [
     slug: 'image-to-base64',
     title: 'Image to Base64',
     description: 'Convert an image to Base64 text, a data URI or an HTML tag. Free, runs in your browser.',
-    seoTitle: 'Image to Base64 Converter Online – Data URI for HTML and CSS | Free',
+    seoTitle: 'Image to Base64 Converter Online â€“ Data URI for HTML and CSS | Free',
     intro: 'Turn a picture into Base64 text you can paste into HTML or CSS. You can also turn Base64 text back into a picture. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -1369,7 +1369,7 @@ export const baseTools = [
     slug: 'base64-to-image',
     title: 'Base64 to Image',
     description: 'Turn Base64 text back into a picture you can see and download. Free, runs in your browser.',
-    seoTitle: 'Base64 to Image Converter Online – Decode and Download | Free',
+    seoTitle: 'Base64 to Image Converter Online â€“ Decode and Download | Free',
     intro: 'Paste Base64 text or a data URI and see the picture. The tool finds the type (PNG, JPG, GIF, WebP, SVG) and lets you download it.',
     howTo: [
       'Paste the Base64 text or the whole data URI.',
@@ -1388,7 +1388,7 @@ export const baseTools = [
     slug: 'image-to-data-uri',
     title: 'Image to Data URI',
     description: 'Make a data URI from an image for HTML and CSS. Free, runs in your browser.',
-    seoTitle: 'Image to Data URI Generator Online – Embed Images in Code | Free',
+    seoTitle: 'Image to Data URI Generator Online â€“ Embed Images in Code | Free',
     intro: 'Create a data URI for a small image and copy it as plain text, an img tag or a CSS rule.',
     howTo: [
       'Choose your image.',
@@ -1407,7 +1407,7 @@ export const baseTools = [
     slug: 'svg-to-png',
     title: 'SVG to PNG',
     description: 'Convert an SVG file to a PNG at any size. Free, runs in your browser.',
-    seoTitle: 'SVG to PNG Converter Online – Any Size, Transparent Background | Free',
+    seoTitle: 'SVG to PNG Converter Online â€“ Any Size, Transparent Background | Free',
     intro: 'Turn an SVG into a PNG, JPG or WebP at the size you need. Upload the file or paste the code. Nothing is uploaded.',
     howTo: [
       'Choose your SVG file, or paste the SVG code.',
@@ -1426,7 +1426,7 @@ export const baseTools = [
     slug: 'svg-to-jpg',
     title: 'SVG to JPG',
     description: 'Convert an SVG to a JPG picture. Free, runs in your browser.',
-    seoTitle: 'SVG to JPG Converter Online – Free',
+    seoTitle: 'SVG to JPG Converter Online â€“ Free',
     intro: 'Turn an SVG into a JPG with the background color you choose.',
     howTo: [
       'Choose your SVG file.',
@@ -1445,7 +1445,7 @@ export const baseTools = [
     slug: 'image-compare-slider',
     title: 'Image Compare Slider',
     description: 'Compare two pictures with a slider, and save it as a picture or a web page. Free, runs in your browser.',
-    seoTitle: 'Image Compare Slider Online – Before and After Maker | Free',
+    seoTitle: 'Image Compare Slider Online â€“ Before and After Maker | Free',
     intro: 'Show a before and after. Choose two pictures, drag the line across, add labels, and save the result as a picture or as a small interactive web page. Nothing is uploaded.',
     howTo: [
       'Choose the Before and the After picture.',
@@ -1464,7 +1464,7 @@ export const baseTools = [
     slug: 'before-after-image-slider',
     title: 'Before and After Image Slider',
     description: 'Make a before and after slider from two photos. Free, runs in your browser.',
-    seoTitle: 'Before and After Slider Maker Online – Compare Two Photos | Free',
+    seoTitle: 'Before and After Slider Maker Online â€“ Compare Two Photos | Free',
     intro: 'Make a before and after slider for your photos, results or designs. Save a picture or an interactive page.',
     howTo: [
       'Choose the Before and the After photo.',
@@ -1483,7 +1483,7 @@ export const baseTools = [
     slug: 'signature-maker',
     title: 'Signature Maker',
     description: 'Draw, type or upload your signature and save it as a see-through PNG. Free, runs in your browser.',
-    seoTitle: 'Signature Maker Online – Draw or Type a Signature, Transparent PNG | Free',
+    seoTitle: 'Signature Maker Online â€“ Draw or Type a Signature, Transparent PNG | Free',
     intro: 'Make a signature picture. Draw it with your mouse or finger, type your name in a handwriting style, or use a photo. Save a see-through PNG, and an SVG for drawn ones. Nothing is uploaded.',
     howTo: [
       'Pick Draw, Type or Upload a photo.',
@@ -1502,7 +1502,7 @@ export const baseTools = [
     slug: 'typed-signature-generator',
     title: 'Typed Signature Generator',
     description: 'Turn your name into a handwriting style signature. Free, runs in your browser.',
-    seoTitle: 'Typed Signature Generator Online – Name to Handwriting Signature | Free',
+    seoTitle: 'Typed Signature Generator Online â€“ Name to Handwriting Signature | Free',
     intro: 'Type your name and get a signature in a handwriting font, saved as a see-through PNG.',
     howTo: [
       'Type your name.',
@@ -1521,7 +1521,7 @@ export const baseTools = [
     slug: 'draw-signature-online',
     title: 'Draw Signature Online',
     description: 'Draw your signature with your mouse or finger. Free, runs in your browser.',
-    seoTitle: 'Draw Signature Online – Free Signature Creator | Free',
+    seoTitle: 'Draw Signature Online â€“ Free Signature Creator | Free',
     intro: 'Draw your signature on the screen and save it as a see-through PNG or a sharp SVG.',
     howTo: [
       'Draw your signature in the box.',
@@ -1540,7 +1540,7 @@ export const baseTools = [
     category: 'video',
     title: 'Video Cutter',
     description: 'Split a video at any time, or extract one section. Free, runs in your browser.',
-    seoTitle: 'Video Cutter Online – Trim, Split or Remove a Section | Free',
+    seoTitle: 'Video Cutter Online â€“ Trim, Split or Remove a Section | Free',
     intro: 'Cut a video without installing anything. Split it at any time, keep one section, or remove a section and join the rest. Your video stays on your device.',
     script: 'video-cutter.js',
     howTo: [
@@ -1559,7 +1559,7 @@ export const baseTools = [
     category: 'image',
     title: 'Image Compressor',
     description: 'Shrink a photo to the file size you choose, like 4 MB down to 1 MB. Free, runs in your browser.',
-    seoTitle: 'Compress Image to Exact Size (KB or MB) Online – Free',
+    seoTitle: 'Compress Image to Exact Size (KB or MB) Online â€“ Free',
     intro: 'Choose the file size you need, such as 100 KB or 1 MB, and the tool shrinks your image to fit under it. Your image is never uploaded.',
     script: 'image-compressor.js',
     group: 'image-size',
@@ -1580,7 +1580,7 @@ export const baseTools = [
     category: 'image',
     title: 'Color Palette Extractor',
     description: 'Upload a screenshot of any web page and pull out its colors as HEX codes. Free, runs in your browser.',
-    seoTitle: 'Color Palette Extractor from Screenshot – Get HEX Codes | Free',
+    seoTitle: 'Color Palette Extractor from Screenshot â€“ Get HEX Codes | Free',
     intro: 'Upload or paste a screenshot of any website or design and get its main colors as HEX codes. You can also click the image to pick an exact color.',
     script: 'color-palette.js',
     howTo: [
@@ -1628,7 +1628,7 @@ const sizeTools = sizes.map((s) => ({
   preset: { size: s.n, unit: s.unit },
   title: `Compress Image to ${s.label}`,
   description: `Reduce any photo to under ${s.n} ${s.unit} online. Free, runs in your browser.`,
-  seoTitle: `Compress Image to ${s.label} Online – Free Image Size Reducer`,
+  seoTitle: `Compress Image to ${s.label} Online â€“ Free Image Size Reducer`,
   intro: `${s.uses} Choose your image and it is shrunk to under ${s.n} ${s.unit}, right in your browser.`,
   script: 'image-compressor.js',
   howTo: [
@@ -1671,7 +1671,7 @@ const pdfTools = [
     slug: 'pdf-organizer',
     title: 'PDF Organizer',
     description: 'Delete pages, extract a page range or pick pages, then download a new PDF. Free, runs in your browser.',
-    seoTitle: 'PDF Page Organizer – Delete, Extract or Select PDF Pages | Free',
+    seoTitle: 'PDF Page Organizer â€“ Delete, Extract or Select PDF Pages | Free',
     intro: 'See every page of your PDF, remove the ones you do not need, or pull out a range like pages 1 to 10. Download the result as a new PDF. Your file never leaves your device.',
     howTo: pdfHow,
     faq: pdfFaqs,
@@ -1681,7 +1681,7 @@ const pdfTools = [
     slug: 'images-to-pdf',
     title: 'Images to PDF',
     description: 'Turn JPG, PNG and other images into one PDF. Set the order and page size. Free, runs in your browser.',
-    seoTitle: 'Images to PDF – Convert JPG, PNG to PDF Online | Free',
+    seoTitle: 'Images to PDF â€“ Convert JPG, PNG to PDF Online | Free',
     intro: 'Put one or many photos into a single PDF. Choose the page size, the order and the quality, then download. Your pictures never leave your device.',
     howTo: [
       'Choose your images. You can select many at once and add more later.',
@@ -1700,7 +1700,7 @@ const pdfTools = [
     slug: 'jpg-to-pdf',
     title: 'JPG to PDF',
     description: 'Convert JPG photos to a PDF file. Free, runs in your browser.',
-    seoTitle: 'JPG to PDF Converter Online – Convert Photos to PDF | Free',
+    seoTitle: 'JPG to PDF Converter Online â€“ Convert Photos to PDF | Free',
     intro: 'Convert one or more JPG photos into a PDF file in a few clicks. Nothing is uploaded, so it is safe for ID cards and certificates.',
     howTo: [
       'Choose your JPG photos.',
@@ -1719,7 +1719,7 @@ const pdfTools = [
     slug: 'pdf-to-jpg',
     title: 'PDF to JPG',
     description: 'Turn PDF pages into JPG or PNG images and download them all as a ZIP. Free, runs in your browser.',
-    seoTitle: 'PDF to JPG Converter Online – Convert PDF Pages to Images | Free',
+    seoTitle: 'PDF to JPG Converter Online â€“ Convert PDF Pages to Images | Free',
     intro: 'Save every page of a PDF as a picture. Choose JPG or PNG, the quality and which pages, then download them one by one or as a ZIP. Your PDF stays on your device.',
     howTo: [
       'Choose your PDF.',
@@ -1738,7 +1738,7 @@ const pdfTools = [
     slug: 'pdf-to-png',
     title: 'PDF to PNG',
     description: 'Convert PDF pages to PNG images. Free, runs in your browser.',
-    seoTitle: 'PDF to PNG Converter Online – Save PDF Pages as Images | Free',
+    seoTitle: 'PDF to PNG Converter Online â€“ Save PDF Pages as Images | Free',
     intro: 'Save PDF pages as sharp PNG images, ideal for text, diagrams and screenshots. Choose the pages and download a ZIP. Nothing is uploaded.',
     howTo: [
       'Choose your PDF.',
@@ -1757,7 +1757,7 @@ const pdfTools = [
     slug: 'split-pdf',
     title: 'Split PDF',
     description: 'Split a PDF into several files by page ranges, every N pages, or one page each. Free, runs in your browser.',
-    seoTitle: 'Split PDF Online – Divide a PDF into Separate Files | Free',
+    seoTitle: 'Split PDF Online â€“ Divide a PDF into Separate Files | Free',
     intro: 'Cut a big PDF into smaller files. Split it every few pages, into single pages, or by your own ranges, then download them one by one or as a ZIP. Nothing is uploaded.',
     howTo: [
       'Choose your PDF.',
@@ -1776,7 +1776,7 @@ const pdfTools = [
     slug: 'pdf-page-numbers',
     title: 'Add Page Numbers to PDF',
     description: 'Add page numbers to a PDF. Choose the position, format and starting number. Free, runs in your browser.',
-    seoTitle: 'Add Page Numbers to PDF Online – Number PDF Pages | Free',
+    seoTitle: 'Add Page Numbers to PDF Online â€“ Number PDF Pages | Free',
     intro: 'Number the pages of your PDF. Choose the position, the style like Page 1 of 10, and where numbering starts, then download it. Your PDF stays on your device.',
     howTo: [
       'Choose your PDF.',
@@ -1795,7 +1795,7 @@ const pdfTools = [
     slug: 'pdf-watermark',
     title: 'Add Watermark to PDF',
     description: 'Add text or logo watermarks to a PDF. Drag, resize and rotate them on the page. Free, runs in your browser.',
-    seoTitle: 'Add Watermark to PDF Online – Text or Logo, Drag and Resize | Free',
+    seoTitle: 'Add Watermark to PDF Online â€“ Text or Logo, Drag and Resize | Free',
     intro: 'Stamp text or your logo on a PDF. See the page, drag each watermark where you want it, resize and rotate it, and choose which pages get it. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF. The pages appear with a preview you can click through.',
@@ -1815,7 +1815,7 @@ const pdfTools = [
     slug: 'rotate-pdf',
     title: 'Rotate PDF',
     description: 'Rotate PDF pages left or right, one page or all of them. Free, runs in your browser.',
-    seoTitle: 'Rotate PDF Pages Online – Turn PDF Pages Sideways or Upside Down | Free',
+    seoTitle: 'Rotate PDF Pages Online â€“ Turn PDF Pages Sideways or Upside Down | Free',
     intro: 'Fix scanned pages that are sideways or upside down. Rotate a single page or the whole PDF, see the result and download. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF. Every page appears as a thumbnail.',
@@ -1834,7 +1834,7 @@ const pdfTools = [
     slug: 'sign-pdf',
     title: 'Sign PDF',
     description: 'Add your signature to a PDF. Draw it, type it or upload an image. Free, runs in your browser.',
-    seoTitle: 'Sign PDF Online – Add Your Signature to a PDF | Free',
+    seoTitle: 'Sign PDF Online â€“ Add Your Signature to a PDF | Free',
     intro: 'Sign a PDF without printing it. Draw your signature, type it or use a photo of it, place it on the page and download the signed file. Your document stays on your device.',
     howTo: [
       'Choose your PDF.',
@@ -1873,7 +1873,7 @@ const pdfTools = [
     slug: 'compress-pdf-to-100kb',
     title: 'Compress PDF to 100KB',
     description: 'Reduce a PDF to under 100 KB online. Free, runs in your browser.',
-    seoTitle: 'Compress PDF to 100KB Online – Reduce PDF Size | Free',
+    seoTitle: 'Compress PDF to 100KB Online â€“ Reduce PDF Size | Free',
     intro: 'Many job, exam and government forms accept PDFs only up to 100 KB. Choose your PDF and it is shrunk to under 100 KB, right in your browser.',
     howTo: [
       'Choose your PDF.',
@@ -1892,7 +1892,7 @@ const pdfTools = [
     slug: 'compress-pdf-to-200kb',
     title: 'Compress PDF to 200KB',
     description: 'Reduce a PDF to under 200 KB online. Free, runs in your browser.',
-    seoTitle: 'Compress PDF to 200KB Online – Reduce PDF Size | Free',
+    seoTitle: 'Compress PDF to 200KB Online â€“ Reduce PDF Size | Free',
     intro: 'A limit of 200 KB is common on application and certificate upload pages. Choose your PDF and it is shrunk to under 200 KB, right in your browser.',
     howTo: [
       'Choose your PDF.',
@@ -1911,7 +1911,7 @@ const pdfTools = [
     slug: 'compress-pdf-to-500kb',
     title: 'Compress PDF to 500KB',
     description: 'Reduce a PDF to under 500 KB online. Free, runs in your browser.',
-    seoTitle: 'Compress PDF to 500KB Online – Reduce PDF Size | Free',
+    seoTitle: 'Compress PDF to 500KB Online â€“ Reduce PDF Size | Free',
     intro: 'Email forms and many portals allow PDFs up to 500 KB. Choose your PDF and it is shrunk to under 500 KB, right in your browser.',
     howTo: [
       'Choose your PDF.',
@@ -1930,7 +1930,7 @@ const pdfTools = [
     slug: 'compress-pdf-to-1mb',
     title: 'Compress PDF to 1MB',
     description: 'Reduce a PDF to under 1 MB online. Free, runs in your browser.',
-    seoTitle: 'Compress PDF to 1MB Online – Reduce PDF Size | Free',
+    seoTitle: 'Compress PDF to 1MB Online â€“ Reduce PDF Size | Free',
     intro: 'A 1 MB limit is common for documents uploaded to websites and apps. Choose your PDF and it is shrunk to under 1 MB, right in your browser.',
     howTo: [
       'Choose your PDF.',
@@ -1949,7 +1949,7 @@ const pdfTools = [
     slug: 'rearrange-pdf',
     title: 'Rearrange PDF Pages',
     description: 'Change the order of PDF pages by dragging them. Also remove or duplicate pages. Free, runs in your browser.',
-    seoTitle: 'Rearrange PDF Pages Online – Reorder PDF Pages by Dragging | Free',
+    seoTitle: 'Rearrange PDF Pages Online â€“ Reorder PDF Pages by Dragging | Free',
     intro: 'Put the pages of your PDF in a new order. Drag the pages where you want them, remove the ones you do not need, and download the result. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF. Every page appears as a thumbnail.',
@@ -1968,7 +1968,7 @@ const pdfTools = [
     slug: 'reorder-pdf-pages',
     title: 'Reorder PDF Pages',
     description: 'Move PDF pages into the order you want. Free, runs in your browser.',
-    seoTitle: 'Reorder PDF Pages Online – Change the Page Order of a PDF | Free',
+    seoTitle: 'Reorder PDF Pages Online â€“ Change the Page Order of a PDF | Free',
     intro: 'Scanned the pages in the wrong order? Drag them into the right place, remove extra pages and download the fixed PDF. It all happens in your browser.',
     howTo: [
       'Choose your PDF and wait for the page thumbnails.',
@@ -1987,7 +1987,7 @@ const pdfTools = [
     slug: 'pdf-to-text',
     title: 'PDF to Text',
     description: 'Copy the text out of a PDF or save it as a .txt file. Free, runs in your browser.',
-    seoTitle: 'PDF to Text Converter Online – Extract Text from PDF | Free',
+    seoTitle: 'PDF to Text Converter Online â€“ Extract Text from PDF | Free',
     intro: 'Pull the text out of a PDF. Pick the pages, copy the text or download it as a .txt file. Your PDF stays on your device.',
     howTo: [
       'Choose your PDF.',
@@ -2006,7 +2006,7 @@ const pdfTools = [
     slug: 'copy-text-from-pdf',
     title: 'Copy Text from PDF',
     description: 'Extract and copy the text from any PDF. Free, runs in your browser.',
-    seoTitle: 'Copy Text from PDF Online – Extract PDF Text Free',
+    seoTitle: 'Copy Text from PDF Online â€“ Extract PDF Text Free',
     intro: 'Cannot copy text from a PDF? Extract it here, then copy it with one click or save it as a text file. The PDF is not uploaded anywhere.',
     howTo: [
       'Choose your PDF.',
@@ -2025,7 +2025,7 @@ const pdfTools = [
     slug: 'pdf-metadata-editor',
     title: 'Edit PDF Metadata',
     description: 'Edit or remove the title, author and other hidden details of a PDF. Free, runs in your browser.',
-    seoTitle: 'Edit PDF Metadata Online – Change Title, Author and More | Free',
+    seoTitle: 'Edit PDF Metadata Online â€“ Change Title, Author and More | Free',
     intro: 'See and change the information saved inside a PDF, like the title, author and keywords. Or clear it all before you share the file. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF. Its current title, author and other details appear.',
@@ -2044,7 +2044,7 @@ const pdfTools = [
     slug: 'remove-pdf-metadata',
     title: 'Remove PDF Metadata',
     description: 'Strip the author, title and other hidden details from a PDF. Free, runs in your browser.',
-    seoTitle: 'Remove PDF Metadata Online – Delete Author and Hidden Info | Free',
+    seoTitle: 'Remove PDF Metadata Online â€“ Delete Author and Hidden Info | Free',
     intro: 'Remove the hidden details from a PDF before you share it: the author name, the software used, the title and the dates. Nothing is uploaded.',
     howTo: [
       'Choose your PDF.',
@@ -2063,7 +2063,7 @@ const pdfTools = [
     slug: 'edit-pdf',
     title: 'Edit PDF',
     description: 'Fill forms and add text, ticks, highlights, white boxes and drawings to a PDF. Free, runs in your browser.',
-    seoTitle: 'Edit PDF Online – Fill Forms, Add Text, Highlight, Draw | Free',
+    seoTitle: 'Edit PDF Online â€“ Fill Forms, Add Text, Highlight, Draw | Free',
     intro: 'Type on a PDF, tick boxes, highlight lines, cover old text and draw. You can also fill in form fields. Everything stays on your device.',
     howTo: [
       'Choose your PDF.',
@@ -2083,8 +2083,8 @@ const pdfTools = [
     slug: 'fill-pdf-form',
     title: 'Fill PDF Form',
     description: 'Fill in a PDF form online by typing on it. Free, runs in your browser.',
-    seoTitle: 'Fill PDF Form Online – Type on a PDF and Save It | Free',
-    intro: 'Fill in application forms and documents without printing. Type in the boxes, add ticks and today’s date, then download the filled PDF. Your form is not uploaded.',
+    seoTitle: 'Fill PDF Form Online â€“ Type on a PDF and Save It | Free',
+    intro: 'Fill in application forms and documents without printing. Type in the boxes, add ticks and todayâ€™s date, then download the filled PDF. Your form is not uploaded.',
     howTo: [
       'Choose your PDF form.',
       'Fill the fields shown above the page, or choose the Text tool and click where an answer goes. Use the Tick tool for check boxes.',
@@ -2093,7 +2093,7 @@ const pdfTools = [
     faq: [
       { q: 'Is my PDF uploaded anywhere?', a: 'No. Everything happens inside your browser, on your own device. Your files are never sent to ToolsQube or any server.' },
       { q: 'What if the form has no fields?', a: 'Many forms are just a picture of a page. Use the Text tool, click where the answer goes and type.' },
-      { q: 'Can I add today’s date?', a: 'Yes. Select a text item and click Today’s date.' },
+      { q: 'Can I add todayâ€™s date?', a: 'Yes. Select a text item and click Todayâ€™s date.' },
       { q: 'Can I add my signature?', a: 'Use the Sign PDF tool to add your signature, then bring the signed file here for the other answers, or the other way round.' },
     ],
   },
@@ -2102,7 +2102,7 @@ const pdfTools = [
     slug: 'crop-pdf',
     title: 'Crop PDF',
     description: 'Cut the margins or unwanted edges off the pages of a PDF. Free, runs in your browser.',
-    seoTitle: 'Crop PDF Online – Remove Margins and Edges from PDF Pages | Free',
+    seoTitle: 'Crop PDF Online â€“ Remove Margins and Edges from PDF Pages | Free',
     intro: 'Trim the white margins or any unwanted edge from your PDF pages. Drag the crop box on the page, or let the tool find the content for you. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF.',
@@ -2121,7 +2121,7 @@ const pdfTools = [
     slug: 'remove-pdf-margins',
     title: 'Remove PDF Margins',
     description: 'Trim the white margins from PDF pages. Free, runs in your browser.',
-    seoTitle: 'Remove White Margins from PDF Online – Auto Crop PDF | Free',
+    seoTitle: 'Remove White Margins from PDF Online â€“ Auto Crop PDF | Free',
     intro: 'Cut the empty white margins off your PDF pages so the content fills the page. Let the tool find the content, or drag the box yourself. Nothing is uploaded.',
     howTo: [
       'Choose your PDF.',
@@ -2140,7 +2140,7 @@ const pdfTools = [
     slug: 'resize-pdf-pages',
     title: 'Resize PDF Pages',
     description: 'Change the page size of a PDF to A4, Letter, A3 and more. Free, runs in your browser.',
-    seoTitle: 'Resize PDF Pages Online – Change PDF Page Size to A4 or Letter | Free',
+    seoTitle: 'Resize PDF Pages Online â€“ Change PDF Page Size to A4 or Letter | Free',
     intro: 'Change the page size of your PDF to A4, A3, A5, Letter, Legal or your own size. The content is scaled to fit and centered. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF.',
@@ -2159,7 +2159,7 @@ const pdfTools = [
     slug: 'change-pdf-page-size',
     title: 'Change PDF Page Size',
     description: 'Convert a PDF to A4 or Letter size. Free, runs in your browser.',
-    seoTitle: 'Change PDF Page Size Online – Convert PDF to A4 | Free',
+    seoTitle: 'Change PDF Page Size Online â€“ Convert PDF to A4 | Free',
     intro: 'Is your PDF the wrong size for printing or a form? Change it to A4, Letter or any size, with the content scaled to fit. Nothing is uploaded.',
     howTo: [
       'Choose your PDF.',
@@ -2178,7 +2178,7 @@ const pdfTools = [
     slug: 'text-to-pdf',
     title: 'Text to PDF',
     description: 'Turn typed or pasted text into a PDF. Choose the font, size and page size. Free, runs in your browser.',
-    seoTitle: 'Text to PDF Converter Online – Make a PDF from Text | Free',
+    seoTitle: 'Text to PDF Converter Online â€“ Make a PDF from Text | Free',
     intro: 'Type or paste text, or open a .txt file, and turn it into a clean PDF. Choose the page size, font and spacing and see the page as you go.',
     howTo: [
       'Type or paste your text, or open a .txt file.',
@@ -2197,7 +2197,7 @@ const pdfTools = [
     slug: 'txt-to-pdf',
     title: 'TXT to PDF',
     description: 'Convert a .txt file to a PDF. Free, runs in your browser.',
-    seoTitle: 'TXT to PDF Converter Online – Convert Text Files to PDF | Free',
+    seoTitle: 'TXT to PDF Converter Online â€“ Convert Text Files to PDF | Free',
     intro: 'Convert a plain text file to a PDF in a few clicks. Pick the font and size, and download. Your file stays on your device.',
     howTo: [
       'Click Open a .txt file and choose your file.',
@@ -2216,7 +2216,7 @@ const pdfTools = [
     slug: 'pdf-header-footer',
     title: 'Add Header and Footer to PDF',
     description: 'Add text to the top and bottom of every PDF page, with page numbers, dates and more. Free, runs in your browser.',
-    seoTitle: 'Add Header and Footer to PDF Online – Page Numbers, Date, Text | Free',
+    seoTitle: 'Add Header and Footer to PDF Online â€“ Page Numbers, Date, Text | Free',
     intro: 'Put your own text at the top and bottom of every page. Use page numbers, the date or the file name. See the result live before you save. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF.',
@@ -2225,7 +2225,7 @@ const pdfTools = [
     ],
     faq: [
       { q: 'Is my PDF uploaded anywhere?', a: 'No. Everything happens inside your browser, on your own device. Your files are never sent to ToolsQube or any server.' },
-      { q: 'What can I put in the boxes?', a: 'Any text, plus {page} for the page number, {pages} for the total, {date} for today’s date and {name} for the file name.' },
+      { q: 'What can I put in the boxes?', a: 'Any text, plus {page} for the page number, {pages} for the total, {date} for todayâ€™s date and {name} for the file name.' },
       { q: 'Can I skip the first page?', a: 'Yes. Set Start on page to 2 and the cover page is left clean.' },
       { q: 'Can I use other languages?', a: 'The text supports English letters, numbers and common symbols.' },
     ],
@@ -2235,7 +2235,7 @@ const pdfTools = [
     slug: 'remove-blank-pages',
     title: 'Remove Blank Pages from PDF',
     description: 'Find and delete blank pages in a PDF, or add blank pages. Free, runs in your browser.',
-    seoTitle: 'Remove Blank Pages from PDF Online – Delete Empty Pages | Free',
+    seoTitle: 'Remove Blank Pages from PDF Online â€“ Delete Empty Pages | Free',
     intro: 'Scanned a stack with blank backs? The tool finds the empty pages for you, you check them, and the rest is saved as a new PDF. Your PDF never leaves your device.',
     howTo: [
       'Choose your PDF. Every page is checked and blank ones are marked in red.',
@@ -2254,7 +2254,7 @@ const pdfTools = [
     slug: 'add-blank-page-to-pdf',
     title: 'Add Blank Page to PDF',
     description: 'Insert blank pages into a PDF. Free, runs in your browser.',
-    seoTitle: 'Add Blank Page to PDF Online – Insert Empty Pages | Free',
+    seoTitle: 'Add Blank Page to PDF Online â€“ Insert Empty Pages | Free',
     intro: 'Add one or more blank pages at the start, the end, after a page you choose, or between every page. The blank pages match the size of your pages.',
     howTo: [
       'Choose your PDF.',
@@ -2273,7 +2273,7 @@ const pdfTools = [
     slug: 'extract-images-from-pdf',
     title: 'Extract Images from PDF',
     description: 'Save all the pictures inside a PDF as PNG or JPG files. Free, runs in your browser.',
-    seoTitle: 'Extract Images from PDF Online – Save PDF Pictures as PNG or JPG | Free',
+    seoTitle: 'Extract Images from PDF Online â€“ Save PDF Pictures as PNG or JPG | Free',
     intro: 'Pull the pictures out of a PDF and download them as image files or one ZIP. Choose the pages and the smallest size to keep. Your PDF stays on your device.',
     howTo: [
       'Choose your PDF.',
@@ -2292,7 +2292,7 @@ const pdfTools = [
     slug: 'pdf-pages-per-sheet',
     title: 'Multiple Pages per Sheet',
     description: 'Put 2, 4, 6, 9 or 16 PDF pages on one sheet. Free, runs in your browser.',
-    seoTitle: 'Multiple Pages per Sheet PDF Online – N-up Print Layout | Free',
+    seoTitle: 'Multiple Pages per Sheet PDF Online â€“ N-up Print Layout | Free',
     intro: 'Save paper by printing several pages on one sheet. Choose how many pages per sheet, the sheet size, margins and borders, and see the layout before you save.',
     howTo: [
       'Choose your PDF.',
@@ -2311,7 +2311,7 @@ const pdfTools = [
     slug: 'combine-pdf-pages-on-one-sheet',
     title: 'Combine PDF Pages on One Sheet',
     description: 'Print 2 or 4 PDF pages on a single page. Free, runs in your browser.',
-    seoTitle: 'Combine PDF Pages on One Sheet Online – 2 or 4 Pages per Page | Free',
+    seoTitle: 'Combine PDF Pages on One Sheet Online â€“ 2 or 4 Pages per Page | Free',
     intro: 'Make a PDF that has two, four or more of your pages on every sheet. Good for saving paper. Your PDF is not uploaded.',
     howTo: [
       'Choose your PDF.',
@@ -2330,7 +2330,7 @@ const pdfTools = [
     slug: 'scan-to-pdf',
     title: 'Scan to PDF',
     description: 'Scan documents with your camera and save them as a clean PDF. Free, runs in your browser.',
-    seoTitle: 'Scan to PDF Online – Scan Documents with Your Phone Camera | Free',
+    seoTitle: 'Scan to PDF Online â€“ Scan Documents with Your Phone Camera | Free',
     intro: 'Turn your phone or webcam into a scanner. Take a photo of each page, clean it up so it looks like a real scan, and save everything as one PDF. Your photos never leave your device.',
     howTo: [
       'Click Open camera, or Take a photo on your phone, or add photos from your gallery.',
@@ -2350,7 +2350,7 @@ const pdfTools = [
     hidden: true,
     title: 'Delete Pages from PDF',
     description: 'Remove unwanted pages from a PDF and download the rest. Free, runs in your browser.',
-    seoTitle: 'Delete Pages from PDF Online – Remove PDF Pages Free',
+    seoTitle: 'Delete Pages from PDF Online â€“ Remove PDF Pages Free',
     intro: 'Upload a PDF, click the pages you want to remove, press Delete selected and download the pages that are left. Nothing is uploaded.',
     howTo: [
       'Choose your PDF and wait for the page thumbnails.',
@@ -2365,7 +2365,7 @@ const pdfTools = [
     hidden: true,
     title: 'Extract Pages from PDF',
     description: 'Save a page range or chosen pages of a PDF as a new file. Free, runs in your browser.',
-    seoTitle: 'Extract Pages from PDF Online – Split a PDF by Page Range',
+    seoTitle: 'Extract Pages from PDF Online â€“ Split a PDF by Page Range',
     intro: 'Need only part of a PDF? Type a range like 1-10, or click individual pages, and download them as a new PDF. It all happens in your browser.',
     howTo: [
       'Choose your PDF and wait for the page thumbnails.',
@@ -2384,7 +2384,7 @@ const pdfTools = [
     groupTitle: 'More ways to join PDFs',
     title: 'Merge PDF',
     description: 'Combine several PDF files into one. Reorder them and download. Free, runs in your browser.',
-    seoTitle: 'Merge PDF Files Online – Combine PDFs into One | Free',
+    seoTitle: 'Merge PDF Files Online â€“ Combine PDFs into One | Free',
     intro: 'Join two or more PDF files into a single PDF. Put them in the order you want and download the result. Your files never leave your device.',
     howTo: [
       'Choose your PDF files. You can select several at once and add more later.',
@@ -2409,7 +2409,7 @@ const pdfTools = [
     groupTitle: 'More ways to join PDFs',
     title: 'Combine PDF Files',
     description: 'Combine multiple PDFs into one file in the order you choose. Free, runs in your browser.',
-    seoTitle: 'Combine PDF Files into One Online – Join PDFs Free',
+    seoTitle: 'Combine PDF Files into One Online â€“ Join PDFs Free',
     intro: 'Have several PDFs that belong together, like scanned pages or reports? Combine them into one file, in the order you choose. Nothing is uploaded.',
     howTo: [
       'Choose all the PDFs you want to combine.',
@@ -2430,7 +2430,7 @@ const newImageTools = [
     slug: 'add-background-to-image',
     title: 'Add Background to Image',
     description: 'Add a solid colour or gradient background to any PNG. Free, runs in your browser.',
-    seoTitle: 'Add Background to Image Online – Solid or Gradient | Free',
+    seoTitle: 'Add Background to Image Online â€“ Solid or Gradient | Free',
     intro: 'Give a transparent PNG a background colour or a gradient. Pick any two colours and direction, see the live preview, and download. Nothing is uploaded.',
     howTo: [
       'Choose your image (PNG with transparency works best).',
@@ -2449,7 +2449,7 @@ const newImageTools = [
     slug: 'add-gradient-background',
     title: 'Add Gradient Background to Image',
     description: 'Add a gradient background to a transparent PNG. Free, runs in your browser.',
-    seoTitle: 'Add Gradient Background to Image Online – Free',
+    seoTitle: 'Add Gradient Background to Image Online â€“ Free',
     intro: 'Give your PNG a colourful gradient background. Choose two colours, pick a direction, and download. Nothing is uploaded.',
     howTo: [
       'Choose your PNG image.',
@@ -2467,7 +2467,7 @@ const newImageTools = [
     slug: 'image-color-picker',
     title: 'Image Colour Picker',
     description: 'Click anywhere on an image to get its HEX, RGB and HSL colour values. Free, runs in your browser.',
-    seoTitle: 'Image Colour Picker Online – Get HEX, RGB, HSL from Any Image | Free',
+    seoTitle: 'Image Colour Picker Online â€“ Get HEX, RGB, HSL from Any Image | Free',
     intro: 'Upload any image, hover over it and click to pick an exact colour. The tool shows the HEX code, RGB and HSL values instantly. Copy the colour and keep a history of the last 12 picks. Nothing is uploaded.',
     howTo: [
       'Choose your image.',
@@ -2486,7 +2486,7 @@ const newImageTools = [
     slug: 'get-color-from-image',
     title: 'Get Colour from Image',
     description: 'Click on an image to find out its exact colour code. Free, runs in your browser.',
-    seoTitle: 'Get Colour from Image Online – HEX Code Picker | Free',
+    seoTitle: 'Get Colour from Image Online â€“ HEX Code Picker | Free',
     intro: 'Want to know the exact colour of something in a photo? Upload it, click the spot, and get the HEX code right away.',
     howTo: [
       'Choose your image.',
@@ -2503,7 +2503,7 @@ const newImageTools = [
     slug: 'image-diff',
     title: 'Image Diff',
     description: 'Compare two images and highlight what has changed between them. Free, runs in your browser.',
-    seoTitle: 'Image Diff Tool Online – Compare Two Images and Find Differences | Free',
+    seoTitle: 'Image Diff Tool Online â€“ Compare Two Images and Find Differences | Free',
     intro: 'Upload a before and after image and see exactly what changed. The differences are highlighted in a colour you choose. The tool also shows how similar the two images are as a percentage. Nothing is uploaded.',
     howTo: [
       'Choose the Before image and the After image.',
@@ -2522,7 +2522,7 @@ const newImageTools = [
     slug: 'qr-code-generator',
     title: 'QR Code Generator',
     description: 'Make a QR code from any URL or text and download it as a PNG. Free, runs in your browser.',
-    seoTitle: 'QR Code Generator Online – Free, No Sign-up, Download PNG',
+    seoTitle: 'QR Code Generator Online â€“ Free, No Sign-up, Download PNG',
     intro: 'Turn any URL or text into a QR code. Choose the size, colours and error correction level, then download the PNG. Everything runs in your browser.',
     howTo: [
       'Type or paste the URL or text you want to encode.',
@@ -2541,7 +2541,7 @@ const newImageTools = [
     slug: 'barcode-generator',
     title: 'Barcode Generator',
     description: 'Generate Code 128, Code 39 or EAN-13 barcodes and download as PNG. Free, runs in your browser.',
-    seoTitle: 'Barcode Generator Online – Code 128, Code 39, EAN-13 | Free',
+    seoTitle: 'Barcode Generator Online â€“ Code 128, Code 39, EAN-13 | Free',
     intro: 'Create a barcode from any text or number. Choose Code 128 for full ASCII text, Code 39 for letters and numbers, or EAN-13 for product barcodes. Set the size and colours, then download. Nothing is uploaded.',
     howTo: [
       'Type the text or number you want to encode.',
@@ -2557,4 +2557,27 @@ const newImageTools = [
   },
 ];
 
-export const tools = [...baseTools, ...newImageTools, ...pdfTools, ...sizeTools];
+
+var newVideoTools = [
+  {
+    category: 'video', script: 'video-collage.js', wide: true,
+    slug: 'video-photo-collage-maker',
+    title: 'Video & Photo Collage Maker',
+    description: 'Combine photos and videos into a collage with 10 layouts. Drag, zoom, mute and export as video. Free, runs in your browser.',
+    seoTitle: 'Video & Photo Collage Maker Online – Make a Video Collage | Free',
+    intro: 'Put photos and videos side by side in a collage. Choose a layout, drop your media into each cell, drag to pan and scroll to zoom. Mute individual videos, then export the whole collage as a video. Nothing is uploaded.',
+    howTo: [
+      'Choose a layout and drag your photos or videos into each cell.',
+      'Drag inside a cell to pan the media, scroll to zoom. Toggle mute on individual videos.',
+      'Click Record & Export to render the collage as a video and download it.',
+    ],
+    faq: [
+      { q: 'Is my media uploaded anywhere?', a: 'No. Everything runs in your browser. Your files are never sent to ToolsQube or any server.' },
+      { q: 'Can I mix photos and videos?', a: 'Yes. Each cell can hold either a photo or a video. Photos stay on screen for the full duration of the export.' },
+      { q: 'Can I mute one video but keep another?', a: 'Yes. Each cell with a video has its own mute button. Only unmuted videos are included in the exported audio.' },
+      { q: 'What format is the exported video?', a: 'WebM, which plays in Chrome, Edge and Firefox. For other formats, convert the file with a video tool.' },
+      { q: 'How long is the exported video?', a: 'The duration matches the longest video in the collage. If all cells have photos, you can set the duration yourself.' },
+    ],
+  },
+];
+export const tools = [...baseTools, ...newImageTools, ...newVideoTools, ...pdfTools, ...sizeTools];
