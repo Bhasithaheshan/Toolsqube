@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { categories } from '../data/tools.js';
 import { site } from '../data/site.js';
-const { title, description = 'Free browser tools for audio and video. Your files never leave your device.' } = Astro.props;
+const { title, description = 'Free browser tools for audio and video. Your files never leave your device.', noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
@@ -25,6 +25,8 @@ const ogImage = new URL('/og-image.png', site.url).href;
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@toolsqube" />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
   {site.adsenseClient && <script is:inline async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}`} crossorigin="anonymous"></script>}
   <slot name="head" />
@@ -58,6 +60,7 @@ const ogImage = new URL('/og-image.png', site.url).href;
     <div class="wrap">
       <div><b style="color:var(--ink)">ToolsQube</b><br />Free tools that run in your browser. Nothing is uploaded.</div>
       <nav aria-label="Footer">
+        <a href="/">Home</a>
         {categories.map((c) => <a href={`/${c.slug}/`}>{c.name} tools</a>)}
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>

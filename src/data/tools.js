@@ -2424,4 +2424,137 @@ const pdfTools = [
   },
 ];
 
-export const tools = [...baseTools, ...pdfTools, ...sizeTools];
+const newImageTools = [
+  {
+    category: 'image', script: 'add-background.js', libs: imgLibs, group: 'bg', groupTitle: 'More background tools',
+    slug: 'add-background-to-image',
+    title: 'Add Background to Image',
+    description: 'Add a solid colour or gradient background to any PNG. Free, runs in your browser.',
+    seoTitle: 'Add Background to Image Online – Solid or Gradient | Free',
+    intro: 'Give a transparent PNG a background colour or a gradient. Pick any two colours and direction, see the live preview, and download. Nothing is uploaded.',
+    howTo: [
+      'Choose your image (PNG with transparency works best).',
+      'Pick Solid colour and choose the colour, or switch to Gradient and set two colours and a direction.',
+      'Click Apply background and download the result.',
+    ],
+    faq: [
+      { q: 'Is my image uploaded anywhere?', a: 'No. Everything happens inside your browser, on your own device. Your pictures are never sent to ToolsQube or any server.' },
+      { q: 'Does it work with JPG too?', a: 'Yes. JPG images have no transparency, so the background appears behind the image. PNG files with see-through areas show the background through them.' },
+      { q: 'What is the Keep transparent option for?', a: 'It lets you download the image as a PNG without adding any background, which is useful for converting the format.' },
+      { q: 'Can I make a gradient background?', a: 'Yes. Switch to Gradient, choose two colours and a direction, and see the result live before you download.' },
+    ],
+  },
+  {
+    category: 'image', script: 'add-background.js', libs: imgLibs, group: 'bg', groupTitle: 'More background tools', hidden: true, preset: { mode: 'gradient' },
+    slug: 'add-gradient-background',
+    title: 'Add Gradient Background to Image',
+    description: 'Add a gradient background to a transparent PNG. Free, runs in your browser.',
+    seoTitle: 'Add Gradient Background to Image Online – Free',
+    intro: 'Give your PNG a colourful gradient background. Choose two colours, pick a direction, and download. Nothing is uploaded.',
+    howTo: [
+      'Choose your PNG image.',
+      'The Gradient tab is already selected. Pick two colours and a direction.',
+      'Click Apply background and download.',
+    ],
+    faq: [
+      { q: 'Is my image uploaded anywhere?', a: 'No. Everything happens inside your browser, on your own device.' },
+      { q: 'Can I add a gradient to a JPG?', a: 'Yes. The gradient fills behind the image.' },
+      { q: 'What directions can I choose?', a: 'Left to right, top to bottom, or diagonal.' },
+    ],
+  },
+  {
+    category: 'image', script: 'color-picker.js', libs: imgLibs, group: 'colorpick', groupTitle: 'More colour tools',
+    slug: 'image-color-picker',
+    title: 'Image Colour Picker',
+    description: 'Click anywhere on an image to get its HEX, RGB and HSL colour values. Free, runs in your browser.',
+    seoTitle: 'Image Colour Picker Online – Get HEX, RGB, HSL from Any Image | Free',
+    intro: 'Upload any image, hover over it and click to pick an exact colour. The tool shows the HEX code, RGB and HSL values instantly. Copy the colour and keep a history of the last 12 picks. Nothing is uploaded.',
+    howTo: [
+      'Choose your image.',
+      'Move the mouse over the image to preview the colour at that point. A magnified view helps you see the exact pixel.',
+      'Click to lock a colour. Copy the HEX, RGB or HSL value with one click.',
+    ],
+    faq: [
+      { q: 'Is my image uploaded anywhere?', a: 'No. Everything happens inside your browser, on your own device. Your pictures are never sent to ToolsQube or any server.' },
+      { q: 'What is HEX, RGB and HSL?', a: 'Three ways to describe the same colour. HEX is the six-character code used in web design (#ff6600). RGB gives red, green and blue values from 0 to 255. HSL gives hue, saturation and lightness.' },
+      { q: 'Can I pick multiple colours?', a: 'Yes. Each colour you click is saved in the history row at the bottom. Click any saved colour to copy it.' },
+      { q: 'What is the magnifier for?', a: 'It zooms in on the pixels around your cursor so you can pick the exact pixel you want on a detailed or small image.' },
+    ],
+  },
+  {
+    category: 'image', script: 'color-picker.js', libs: imgLibs, group: 'colorpick', groupTitle: 'More colour tools', hidden: true,
+    slug: 'get-color-from-image',
+    title: 'Get Colour from Image',
+    description: 'Click on an image to find out its exact colour code. Free, runs in your browser.',
+    seoTitle: 'Get Colour from Image Online – HEX Code Picker | Free',
+    intro: 'Want to know the exact colour of something in a photo? Upload it, click the spot, and get the HEX code right away.',
+    howTo: [
+      'Choose your image.',
+      'Click the colour you want to identify.',
+      'Copy the HEX code.',
+    ],
+    faq: [
+      { q: 'Is my image uploaded anywhere?', a: 'No. Everything happens inside your browser, on your own device.' },
+      { q: 'Can I get colours from a screenshot?', a: 'Yes. Take a screenshot, upload it here, and click any colour on it.' },
+    ],
+  },
+  {
+    category: 'image', script: 'image-diff.js', libs: imgLibs, group: 'diff', groupTitle: 'More image comparison tools',
+    slug: 'image-diff',
+    title: 'Image Diff',
+    description: 'Compare two images and highlight what has changed between them. Free, runs in your browser.',
+    seoTitle: 'Image Diff Tool Online – Compare Two Images and Find Differences | Free',
+    intro: 'Upload a before and after image and see exactly what changed. The differences are highlighted in a colour you choose. The tool also shows how similar the two images are as a percentage. Nothing is uploaded.',
+    howTo: [
+      'Choose the Before image and the After image.',
+      'Set the sensitivity, the highlight colour and the opacity.',
+      'Click Compare images, then see and download the diff.',
+    ],
+    faq: [
+      { q: 'Is my image uploaded anywhere?', a: 'No. Everything happens inside your browser, on your own device. Your pictures are never sent to ToolsQube or any server.' },
+      { q: 'What does sensitivity mean?', a: 'It sets how different two pixels need to be before they are marked as changed. A lower value catches tiny differences; a higher value only marks obvious changes.' },
+      { q: 'Do the two images need to be the same size?', a: 'No. The second image is scaled to match the first, so you can compare images of different sizes.' },
+      { q: 'What is the similarity percentage?', a: 'It is the share of pixels that are the same in both images. 100 % means the images are identical.' },
+    ],
+  },
+  {
+    category: 'image', script: 'qr-code-generator.js', group: 'qr', groupTitle: 'More QR and barcode tools',
+    slug: 'qr-code-generator',
+    title: 'QR Code Generator',
+    description: 'Make a QR code from any URL or text and download it as a PNG. Free, runs in your browser.',
+    seoTitle: 'QR Code Generator Online – Free, No Sign-up, Download PNG',
+    intro: 'Turn any URL or text into a QR code. Choose the size, colours and error correction level, then download the PNG. Everything runs in your browser.',
+    howTo: [
+      'Type or paste the URL or text you want to encode.',
+      'Choose the size, error correction level and colours.',
+      'Click Generate QR code and download the PNG.',
+    ],
+    faq: [
+      { q: 'Is my text or URL uploaded anywhere?', a: 'No. The QR code is generated entirely in your browser. Nothing is sent to ToolsQube or any server.' },
+      { q: 'What error correction level should I use?', a: 'M (15 %) works for most uses. Use H (30 %) if the QR code will be printed on a surface that might get scratched or dirty, because it can still be scanned even with 30 % of it damaged.' },
+      { q: 'How much text can I encode?', a: 'Up to about 170 characters depending on the error correction level. URLs are usually well within that limit.' },
+      { q: 'Can I change the colours?', a: 'Yes. Set the foreground and background colours. Make sure there is enough contrast between them for scanners to read the code.' },
+    ],
+  },
+  {
+    category: 'image', script: 'barcode-generator.js', group: 'qr', groupTitle: 'More QR and barcode tools',
+    slug: 'barcode-generator',
+    title: 'Barcode Generator',
+    description: 'Generate Code 128, Code 39 or EAN-13 barcodes and download as PNG. Free, runs in your browser.',
+    seoTitle: 'Barcode Generator Online – Code 128, Code 39, EAN-13 | Free',
+    intro: 'Create a barcode from any text or number. Choose Code 128 for full ASCII text, Code 39 for letters and numbers, or EAN-13 for product barcodes. Set the size and colours, then download. Nothing is uploaded.',
+    howTo: [
+      'Type the text or number you want to encode.',
+      'Choose the barcode type, width, height and colours.',
+      'Click Generate barcode and download the PNG.',
+    ],
+    faq: [
+      { q: 'Is my data uploaded anywhere?', a: 'No. The barcode is generated entirely in your browser. Nothing is sent to ToolsQube or any server.' },
+      { q: 'Which barcode type should I use?', a: 'Code 128 handles all letters, numbers and common symbols. Code 39 handles letters and numbers but is older and less compact. EAN-13 is the standard barcode for retail products and needs exactly 13 digits.' },
+      { q: 'Can I scan the barcode with my phone?', a: 'Yes. The downloaded PNG can be printed or shown on screen and scanned with any barcode scanner app.' },
+      { q: 'What is the check digit for EAN-13?', a: 'It is the last digit of a 13-digit EAN code and is calculated from the first 12. The tool checks it automatically.' },
+    ],
+  },
+];
+
+export const tools = [...baseTools, ...newImageTools, ...pdfTools, ...sizeTools];
