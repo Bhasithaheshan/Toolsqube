@@ -71,7 +71,7 @@
   function getHandleHitSize()  { return Math.max(22, Math.round(Math.min(state.outW, state.outH) / 28)); }
 
   /* ─── Build UI ──────────────────────────────────────────────────── */
-  var root = document.getElementById('toolbox');
+  var root = document.getElementById('tool');
   if (!root) return;
   root.innerHTML = '';
 
