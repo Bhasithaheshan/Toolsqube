@@ -33,14 +33,119 @@
     ]}
   };
 
+  /* ─── Auto-Layout Generator (Any Count 1–16) ───────────────────── */
+  function rowsToCells(rows) {
+    var cells = [];
+    var y = 0;
+    var totalH = rows.reduce(function (s, r) { return s + r.h; }, 0) || 1;
+    rows.forEach(function (row, ri) {
+      var rh = ri === rows.length - 1 ? Math.max(0, 1 - y) : (row.h / totalH);
+      var w = 1 / row.cols;
+      for (var c = 0; c < row.cols; c++) {
+        var x = c * w;
+        var cw = c === row.cols - 1 ? Math.max(0, 1 - x) : w;
+        cells.push({ x: x, y: y, w: cw, h: rh });
+      }
+      y += rh;
+    });
+    return cells;
+  }
+
+  function transposeCells(cells) {
+    return cells.map(function (c) { return { x: c.y, y: c.x, w: c.h, h: c.w }; });
+  }
+
+  function distributeRows(count, maxCols, totalH) {
+    var numRows = Math.ceil(count / maxCols);
+    var base = Math.floor(count / numRows);
+    var rem = count % numRows;
+    var rows = [];
+    for (var i = 0; i < numRows; i++) {
+      var cols = base + (i >= numRows - rem ? 1 : 0);
+      rows.push({ cols: cols, h: totalH / numRows });
+    }
+    return rows;
+  }
+
+  function getVariantsForCount(n, isLandscape) {
+    n = clamp(Math.round(n) || 1, 1, 16);
+    var specs;
+    if (n === 1) {
+      specs = [[{ cols: 1, h: 1 }]];
+    } else if (n === 2) {
+      specs = [
+        [{ cols: 1, h: 0.5 }, { cols: 1, h: 0.5 }],
+        [{ cols: 2, h: 1 }],
+        [{ cols: 1, h: 0.65 }, { cols: 1, h: 0.35 }]
+      ];
+    } else if (n === 3) {
+      specs = [
+        [{ cols: 1, h: 0.58 }, { cols: 2, h: 0.42 }],
+        [{ cols: 2, h: 0.42 }, { cols: 1, h: 0.58 }],
+        [{ cols: 1, h: 0.333 }, { cols: 1, h: 0.334 }, { cols: 1, h: 0.333 }]
+      ];
+    } else if (n === 4) {
+      specs = [
+        [{ cols: 2, h: 0.5 }, { cols: 2, h: 0.5 }],
+        [{ cols: 1, h: 0.5 }, { cols: 3, h: 0.5 }],
+        [{ cols: 1, h: 0.34 }, { cols: 2, h: 0.33 }, { cols: 1, h: 0.33 }]
+      ];
+    } else if (n === 5) {
+      specs = [
+        [{ cols: 1, h: 0.44 }, { cols: 2, h: 0.28 }, { cols: 2, h: 0.28 }],
+        [{ cols: 2, h: 0.34 }, { cols: 1, h: 0.32 }, { cols: 2, h: 0.34 }],
+        [{ cols: 2, h: 0.28 }, { cols: 2, h: 0.28 }, { cols: 1, h: 0.44 }],
+        [{ cols: 2, h: 0.54 }, { cols: 3, h: 0.46 }]
+      ];
+    } else if (n === 6) {
+      specs = [
+        [{ cols: 2, h: 0.333 }, { cols: 2, h: 0.334 }, { cols: 2, h: 0.333 }],
+        [{ cols: 1, h: 0.42 }, { cols: 2, h: 0.29 }, { cols: 3, h: 0.29 }],
+        [{ cols: 1, h: 0.30 }, { cols: 2, h: 0.20 }, { cols: 2, h: 0.20 }, { cols: 1, h: 0.30 }]
+      ];
+    } else if (n === 7) {
+      specs = [
+        [{ cols: 1, h: 0.34 }, { cols: 2, h: 0.22 }, { cols: 2, h: 0.22 }, { cols: 2, h: 0.22 }],
+        [{ cols: 2, h: 0.31 }, { cols: 3, h: 0.38 }, { cols: 2, h: 0.31 }],
+        [{ cols: 1, h: 0.36 }, { cols: 3, h: 0.32 }, { cols: 3, h: 0.32 }]
+      ];
+    } else if (n === 8) {
+      specs = [
+        [{ cols: 2, h: 0.25 }, { cols: 2, h: 0.25 }, { cols: 2, h: 0.25 }, { cols: 2, h: 0.25 }],
+        [{ cols: 1, h: 0.34 }, { cols: 2, h: 0.22 }, { cols: 3, h: 0.22 }, { cols: 2, h: 0.22 }],
+        [{ cols: 2, h: 0.32 }, { cols: 3, h: 0.34 }, { cols: 3, h: 0.34 }]
+      ];
+    } else if (n === 9) {
+      specs = [
+        [{ cols: 3, h: 0.333 }, { cols: 3, h: 0.334 }, { cols: 3, h: 0.333 }],
+        [{ cols: 1, h: 0.32 }, { cols: 2, h: 0.22 }, { cols: 3, h: 0.23 }, { cols: 3, h: 0.23 }],
+        [{ cols: 2, h: 0.25 }, { cols: 2, h: 0.25 }, { cols: 2, h: 0.25 }, { cols: 3, h: 0.25 }]
+      ];
+    } else {
+      specs = [
+        distributeRows(n, n <= 10 ? 2 : 3, 1),
+        [{ cols: 1, h: 0.32 }].concat(distributeRows(n - 1, 3, 0.68)),
+        distributeRows(n - 1, 3, 0.68).concat([{ cols: 1, h: 0.32 }])
+      ];
+    }
+
+    return specs.map(function (rows) {
+      var cells = rowsToCells(rows);
+      return isLandscape ? transposeCells(cells) : cells;
+    });
+  }
+
   /* ─── State (Default 9:16 Vertical) ────────────────────────────── */
   var state = {
     layoutKey: 'tb',
+    customCount: 5,
+    customVariant: 0,
+    customCells: null,
     gap: 8, radius: 0, bgColor: '#000000',
     outW: 720, outH: 1280,
     photoDuration: 5,
-    cells: [],       // grid mode
-    freeItems: []    // free mode: {id,el,type,url,file,x,y,w,h,muted,selected,aspect}
+    cells: [],
+    freeItems: []
   };
   var freeIdSeq = 0;
   var rafId = null;
@@ -67,23 +172,162 @@
   }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function isFree() { return state.layoutKey === 'free'; }
+  function getActiveCells() {
+    if (state.layoutKey === 'custom' && state.customCells) return state.customCells;
+    return LAYOUTS[state.layoutKey] ? LAYOUTS[state.layoutKey].cells : null;
+  }
   function getHandleDrawSize() { return Math.max(14, Math.round(Math.min(state.outW, state.outH) / 48)); }
   function getHandleHitSize()  { return Math.max(22, Math.round(Math.min(state.outW, state.outH) / 28)); }
+
+  function loadFileIntoCell(cell, file) {
+    if (cell.url) URL.revokeObjectURL(cell.url);
+    if (cell.el && cell.el.tagName === 'VIDEO') cell.el.src = '';
+    cell.file = file;
+    cell.url = URL.createObjectURL(file);
+    cell.type = file.type.startsWith('video') ? 'video' : 'image';
+    cell.panX = 0; cell.panY = 0; cell.zoom = 1;
+    if (cell.type === 'image') {
+      var img = new Image();
+      img.src = cell.url;
+      cell.el = img;
+    } else {
+      var vid = document.createElement('video');
+      vid.src = cell.url;
+      vid.loop = true;
+      vid.muted = cell.muted;
+      vid.playsInline = true;
+      vid.crossOrigin = 'anonymous';
+      vid.play().catch(function () {});
+      cell.el = vid;
+    }
+  }
 
   /* ─── Build UI ──────────────────────────────────────────────────── */
   var root = document.getElementById('tool');
   if (!root) return;
   root.innerHTML = '';
 
+  /* Auto-Layout by Count Card */
+  var autoBox = ce('div', 'vc-autogen');
+  autoBox.innerHTML =
+    '<div class="vc-autogen-head">' +
+      '<h3 class="vc-label" style="margin:0">✨ Auto Layout by Photo / Video Count</h3>' +
+      '<span class="vc-autogen-sub">Enter how many photos/videos you want (e.g. 5) or upload them all at once</span>' +
+    '</div>' +
+    '<div class="vc-autogen-row">' +
+      '<label class="vc-count-lbl">Count <input type="number" id="vc-count" value="5" min="1" max="16"></label>' +
+      '<button type="button" id="vc-gen-btn" class="vc-pick-btn">Create Layout</button>' +
+      '<button type="button" id="vc-style-btn" class="vc-small-btn vc-style-btn" hidden>↻ Change Style</button>' +
+      '<button type="button" id="vc-bulk-btn" class="vc-bulk-btn">＋ Upload Files &amp; Auto-Layout</button>' +
+    '</div>' +
+    '<div class="vc-quick-counts">' +
+      '<span>Quick:</span>' +
+      '<button type="button" class="vc-qnum" data-n="3">3</button>' +
+      '<button type="button" class="vc-qnum" data-n="4">4</button>' +
+      '<button type="button" class="vc-qnum" data-n="5">5</button>' +
+      '<button type="button" class="vc-qnum" data-n="6">6</button>' +
+      '<button type="button" class="vc-qnum" data-n="7">7</button>' +
+      '<button type="button" class="vc-qnum" data-n="8">8</button>' +
+      '<button type="button" class="vc-qnum" data-n="9">9</button>' +
+    '</div>';
+  root.appendChild(autoBox);
+
+  var bulkInput = document.createElement('input');
+  bulkInput.type = 'file';
+  bulkInput.accept = 'image/*,video/*';
+  bulkInput.multiple = true;
+  bulkInput.style.display = 'none';
+  root.appendChild(bulkInput);
+
   /* Layout picker */
   var layoutSection = ce('div', 'vc-section');
-  layoutSection.innerHTML = '<h3 class="vc-label">Layout (9:16 Vertical &amp; Free)</h3>';
+  layoutSection.innerHTML = '<h3 class="vc-label">Preset Layouts (9:16 Vertical &amp; Free)</h3>';
   var layoutGrid = ce('div', 'vc-layout-grid');
   layoutSection.appendChild(layoutGrid);
   root.appendChild(layoutSection);
 
+  function updateAutoControls(totalVariants) {
+    var styleBtn = document.getElementById('vc-style-btn');
+    var countEl = document.getElementById('vc-count');
+    if (countEl) countEl.value = String(state.customCount);
+    if (styleBtn) {
+      var showStyle = state.layoutKey === 'custom' && totalVariants > 1;
+      styleBtn.hidden = !showStyle;
+      if (showStyle) {
+        styleBtn.textContent = '↻ Style ' + ((state.customVariant % totalVariants) + 1) + '/' + totalVariants;
+      }
+    }
+    var qBtns = autoBox.querySelectorAll('.vc-qnum');
+    Array.prototype.forEach.call(qBtns, function (b) {
+      b.classList.toggle('active', state.layoutKey === 'custom' && +b.dataset.n === state.customCount);
+    });
+  }
+
+  function applyCustomCount(n, keepVariant) {
+    n = clamp(parseInt(n, 10) || 1, 1, 16);
+    if (!keepVariant) {
+      state.customVariant = (state.layoutKey === 'custom' && state.customCount === n) ? state.customVariant : 0;
+    }
+    state.customCount = n;
+    var variants = getVariantsForCount(n, state.outW > state.outH);
+    state.customVariant = state.customVariant % variants.length;
+    state.customCells = variants[state.customVariant];
+    state.layoutKey = 'custom';
+    renderLayoutPicker();
+    updateAutoControls(variants.length);
+    applyLayout();
+  }
+
+  document.getElementById('vc-gen-btn').addEventListener('click', function () {
+    applyCustomCount(document.getElementById('vc-count').value, false);
+  });
+  document.getElementById('vc-count').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      applyCustomCount(this.value, false);
+    }
+  });
+  document.getElementById('vc-style-btn').addEventListener('click', function () {
+    var variants = getVariantsForCount(state.customCount, state.outW > state.outH);
+    state.customVariant = (state.customVariant + 1) % variants.length;
+    applyCustomCount(state.customCount, true);
+  });
+  Array.prototype.forEach.call(autoBox.querySelectorAll('.vc-qnum'), function (btn) {
+    btn.addEventListener('click', function () {
+      applyCustomCount(btn.dataset.n, false);
+    });
+  });
+  document.getElementById('vc-bulk-btn').addEventListener('click', function () {
+    bulkInput.click();
+  });
+  bulkInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(bulkInput.files, 0, 16);
+    bulkInput.value = '';
+    if (!files.length) return;
+    if (isFree()) {
+      files.forEach(addFreeItem);
+      return;
+    }
+    applyCustomCount(files.length, false);
+    files.forEach(function (f, i) {
+      if (state.cells[i]) loadFileIntoCell(state.cells[i], f);
+    });
+    renderSlots();
+  });
+
   function renderLayoutPicker() {
     layoutGrid.innerHTML = '';
+
+    if (state.layoutKey === 'custom' && state.customCells) {
+      var cBtn = ce('button', 'vc-layout-btn active');
+      cBtn.title = 'Auto ' + state.customCount + ' items';
+      cBtn.dataset.key = 'custom';
+      cBtn.appendChild(makeSvgThumb(state.customCells));
+      var cLbl = ce('span'); cLbl.textContent = 'Auto (' + state.customCount + ')';
+      cBtn.appendChild(cLbl);
+      layoutGrid.appendChild(cBtn);
+    }
+
     Object.keys(LAYOUTS).forEach(function (key) {
       var btn = ce('button', 'vc-layout-btn' + (key === state.layoutKey ? ' active' : ''));
       btn.title = LAYOUTS[key].name;
@@ -103,9 +347,8 @@
       btn.appendChild(lbl);
       btn.addEventListener('click', function () {
         state.layoutKey = key;
-        var prev = layoutGrid.querySelector('.vc-layout-btn.active');
-        if (prev) prev.classList.remove('active');
-        btn.classList.add('active');
+        renderLayoutPicker();
+        updateAutoControls(0);
         applyLayout();
       });
       layoutGrid.appendChild(btn);
@@ -137,7 +380,11 @@
     canvas.width = state.outW; canvas.height = state.outH;
     canvas.style.aspectRatio = state.outW + ' / ' + state.outH;
     repositionFreeItems(oldW, oldH);
-    renderLayoutPicker();
+    if (state.layoutKey === 'custom') {
+      applyCustomCount(state.customCount, true);
+    } else {
+      renderLayoutPicker();
+    }
   });
   document.getElementById('vc-gap').addEventListener('input', function () { state.gap = +this.value || 0; });
   document.getElementById('vc-radius').addEventListener('input', function () { state.radius = +this.value || 0; });
@@ -392,10 +639,11 @@
         renderFreeList();
       }
     } else {
-      var layout = LAYOUTS[state.layoutKey];
+      var cells = getActiveCells();
+      if (!cells) return;
       var nx = p.x / canvas.width, ny = p.y / canvas.height;
       var hitCell = null;
-      layout.cells.forEach(function (d, i) {
+      cells.forEach(function (d, i) {
         if (nx >= d.x && nx <= d.x + d.w && ny >= d.y && ny <= d.y + d.h) hitCell = state.cells[i];
       });
       if (hitCell) {
@@ -468,9 +716,10 @@
       sel.h = Math.max(30, sel.h * factor);
       sel.x = cx - sel.w / 2; sel.y = cy - sel.h / 2;
     } else {
-      var layout = LAYOUTS[state.layoutKey];
+      var cells = getActiveCells();
+      if (!cells) return;
       var nx = p.x / canvas.width, ny = p.y / canvas.height;
-      layout.cells.forEach(function (d, i) {
+      cells.forEach(function (d, i) {
         if (nx >= d.x && nx <= d.x+d.w && ny >= d.y && ny <= d.y+d.h && state.cells[i]) {
           state.cells[i].zoom = clamp((state.cells[i].zoom || 1) * factor, 0.2, 10);
         }
@@ -487,9 +736,9 @@
     document.getElementById('vc-gap-wrap').style.display = free ? 'none' : '';
 
     if (!free) {
-      var layout = LAYOUTS[state.layoutKey];
+      var cells = getActiveCells() || [];
       var newCells = [];
-      layout.cells.forEach(function (def, i) {
+      cells.forEach(function (def, i) {
         var old = state.cells[i] || null;
         newCells.push({
           def: def, file: old && old.file, url: old && old.url, type: old && old.type,
@@ -550,18 +799,7 @@
       var fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*,video/*'; fi.style.display = 'none';
       fi.addEventListener('change', (function (c) { return function () {
         var f = fi.files[0]; if (!f) return;
-        if (c.url) URL.revokeObjectURL(c.url);
-        if (c.el && c.el.tagName === 'VIDEO') c.el.src = '';
-        c.file = f; c.url = URL.createObjectURL(f);
-        c.type = f.type.startsWith('video') ? 'video' : 'image';
-        c.panX = 0; c.panY = 0; c.zoom = 1;
-        if (c.type === 'image') {
-          var img = new Image(); img.src = c.url; c.el = img;
-        } else {
-          var vid = document.createElement('video');
-          vid.src = c.url; vid.loop = true; vid.muted = c.muted; vid.playsInline = true; vid.crossOrigin = 'anonymous';
-          vid.play().catch(function(){}); c.el = vid;
-        }
+        loadFileIntoCell(c, f);
         renderSlots();
       }; })(cell));
       card.appendChild(fi);
@@ -622,9 +860,9 @@
         }
       });
     } else {
-      var layout = LAYOUTS[state.layoutKey];
+      var cells = getActiveCells() || [];
       var gap = state.gap;
-      layout.cells.forEach(function (d, idx) {
+      cells.forEach(function (d, idx) {
         var cell = state.cells[idx];
         if (!cell) return;
         var cx = d.x*W+gap, cy = d.y*H+gap, cw = d.w*W-gap*2, ch = d.h*H-gap*2;
@@ -640,7 +878,7 @@
             context.lineWidth = 2;
             context.stroke();
             context.fillStyle = '#718096';
-            context.font = 'bold ' + Math.max(16, Math.round(W / 24)) + 'px sans-serif';
+            context.font = 'bold ' + Math.max(14, Math.round(Math.min(cw, ch) / 5)) + 'px sans-serif';
             context.textAlign = 'center';
             context.textBaseline = 'middle';
             context.fillText('Cell ' + (idx + 1), cx + cw / 2, cy + ch / 2);
@@ -691,7 +929,6 @@
     expCanvas.width = state.outW; expCanvas.height = state.outH;
     var expCtx = expCanvas.getContext('2d');
 
-    /* Audio (reuse single AudioContext + cached MediaElementAudioSourceNode) */
     var audioDest = null, hasAudio = false, connectedNodes = [];
     try {
       if (!sharedAudioCtx) {
@@ -718,7 +955,6 @@
       });
     } catch(ex){ audioDest = null; }
 
-    /* Rewind & play videos */
     items.forEach(function (it) {
       if (it.type === 'video' && it.el) { it.el.currentTime = 0; it.el.play().catch(function(){}); }
     });
@@ -822,6 +1058,19 @@
     style.textContent = [
       '.vc-section{margin-bottom:20px}',
       '.vc-label{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#a0aec0;margin:0 0 10px}',
+      '.vc-autogen{background:#121826;border:1px solid #2d3748;border-radius:12px;padding:14px;margin-bottom:18px}',
+      '.vc-autogen-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;margin-bottom:10px}',
+      '.vc-autogen-sub{font-size:12px;color:#718096}',
+      '.vc-autogen-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}',
+      '.vc-count-lbl{display:inline-flex;align-items:center;gap:6px;margin-bottom:0;font-size:13px;font-weight:600;color:#e2e8f0}',
+      '.vc-count-lbl input[type=number]{width:62px;background:#1a202c;border:1px solid #4a5568;border-radius:6px;color:#e2e8f0;padding:6px 8px;font-size:14px;font-weight:700;text-align:center}',
+      '.vc-style-btn{padding:6px 12px !important;font-size:12px !important;color:#e2e8f0 !important;border-color:#6366f1 !important}',
+      '.vc-bulk-btn{background:#0f766e;color:#fff;border:none;border-radius:6px;padding:7px 13px;cursor:pointer;font-size:13px;font-weight:600}',
+      '.vc-bulk-btn:hover{background:#0d9488}',
+      '.vc-quick-counts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:#718096}',
+      '.vc-qnum{background:#1a202c;border:1px solid #2d3748;border-radius:6px;padding:3px 10px;color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer}',
+      '.vc-qnum:hover{border-color:#6366f1;color:#fff}',
+      '.vc-qnum.active{background:#6366f1;border-color:#6366f1;color:#fff}',
       '.vc-layout-grid{display:flex;flex-wrap:wrap;gap:8px}',
       '.vc-layout-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 10px;border:2px solid #2d3748;border-radius:8px;background:#1a202c;cursor:pointer;color:#e2e8f0;font-size:11px;transition:border-color .15s}',
       '.vc-layout-btn:hover{border-color:#6366f1}',
@@ -847,7 +1096,7 @@
       '.vc-slot-empty span{font-size:26px;color:#4a5568}',
       '.vc-slot-name{font-size:11px;color:#a0aec0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.vc-slot-hint{font-size:10px;color:#718096}',
-      '.vc-pick-btn{background:#6366f1;color:#fff;border:none;border-radius:6px;padding:6px 14px;cursor:pointer;font-size:13px;font-weight:600}',
+      '.vc-pick-btn{background:#6366f1;color:#fff;border:none;border-radius:6px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600}',
       '.vc-pick-btn:hover{background:#4f46e5}',
       '.vc-mute-btn{border:1px solid #4a5568;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;background:#2d3748;color:#e2e8f0}',
       '.vc-mute-btn.muted{background:#2d2f52;color:#818cf8;border-color:#6366f1}',
@@ -861,6 +1110,7 @@
       '.vc-btn-primary:hover{background:#c53030}',
       '#vc-rec-status{font-size:13px;color:#f6ad55}',
       '@media (max-width:600px){',
+        '.vc-autogen{padding:11px}',
         '.vc-layout-grid{gap:6px}',
         '.vc-layout-btn{padding:6px 7px;font-size:10px;gap:4px}',
         '.vc-settings-row{gap:8px 10px;font-size:12px}',
