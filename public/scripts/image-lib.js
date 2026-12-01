@@ -2,11 +2,22 @@
 const IL = {
   url: null, urls: [],
   async load(file){
+    if(!file) throw new Error("Please choose an image file first.");
+    if(file.size >= 5 * 1024 * 1024 && window.TQ) window.TQ.showProgress("Loading large image...", 20, file.name);
     let src;
     try{ src = await createImageBitmap(file); }
-    catch(e){ src = await new Promise((ok, no) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { if(!im.naturalWidth){ im.width = 1024; im.height = 1024; } ok(im); }; im.onerror = no; im.src = u; }); }
+    catch(e){
+      src = await new Promise((ok, no) => {
+        const u = URL.createObjectURL(file), im = new Image();
+        im.onload = () => { if(!im.naturalWidth){ im.width = 1024; im.height = 1024; } URL.revokeObjectURL(u); ok(im); };
+        im.onerror = () => { URL.revokeObjectURL(u); no(new Error("Could not open this image. Check that it is a valid PNG, JPG, WebP, GIF, or SVG file.")); };
+        im.src = u;
+      });
+    }
     const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight, s = Math.min(1, 6000 / Math.max(w, h)), c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s)); c.getContext("2d").drawImage(src, 0, 0, c.width, c.height); if(src.close) src.close(); return c;
+    c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s)); c.getContext("2d").drawImage(src, 0, 0, c.width, c.height); if(src.close) src.close();
+    if(window.TQ) window.TQ.hideProgress();
+    return c;
   },
   blob: (c, type, q) => new Promise(r => c.toBlob(r, type, q)),
   extOf: t => t === "image/png" ? "png" : t === "image/webp" ? "webp" : "jpg",
@@ -23,12 +34,15 @@ const IL = {
   async fitToSize(c, type, target){
     if(type === "image/png") type = "image/jpeg"; let scale = 1;
     for(let round = 0; round < 14; round++){
+      if(window.TQ) window.TQ.showProgress("Optimizing size (step " + (round + 1) + "/14)...", Math.round(((round + 1) / 14) * 90), "Target " + Math.round(target / 1024) + " KB");
       const w = Math.max(1, Math.round(c.width * scale)), h = Math.max(1, Math.round(c.height * scale)), t = scale === 1 ? c : IL.resize(c, w, h), f = IL.flatten(t, "#ffffff");
-      let b = await IL.blob(f, type, .95); if(b.size <= target) return {blob:b, w, h, q:.95, type};
+      let b = await IL.blob(f, type, .95); if(b.size <= target){ if(window.TQ) window.TQ.hideProgress(); return {blob:b, w, h, q:.95, type}; }
       let lo = .4, lb = await IL.blob(f, type, lo); if(lb.size > target){ scale *= Math.max(.5, Math.min(.92, Math.sqrt(target / lb.size) * .97)); if(scale < .03) break; continue; }
       let hi = .95, best = lb; for(let i = 0; i < 7; i++){ const mid = (lo + hi) / 2, x = await IL.blob(f, type, mid); if(x.size <= target){ best = x; lo = mid; } else hi = mid; }
+      if(window.TQ) window.TQ.hideProgress();
       return {blob:best, w, h, q:lo, type};
     }
+    if(window.TQ) window.TQ.hideProgress();
     return null;
   },
   resultCard: `<div class="card" id="out" hidden><p id="res" style="font-size:1.1rem;font-weight:700;margin:0 0 4px"></p><p id="resd" class="hint" style="margin:0 0 12px"></p>

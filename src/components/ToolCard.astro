@@ -1,67 +1,44 @@
 ---
 import Icon from './Icon.astro';
-import { categories, tools } from '../data/tools.js';
+import { categories } from '../data/tools.js';
+import { getToolIcon, getToolSearchText } from '../utils/catalog.ts';
 
 const { tool, badge, subcat } = Astro.props;
 const cat = categories.find((c) => c.slug === tool.category);
-
-const aliases = tool.group
-  ? tools
-      .filter((t) => t.hidden && t.group === tool.group && t.category === tool.category)
-      .map((t) => `${t.title} ${t.slug.replace(/-/g, ' ')}`)
-      .join(' ')
-  : '';
-
-const searchText = [
-  tool.title,
-  tool.description,
-  tool.intro || '',
-  tool.slug.replace(/-/g, ' '),
-  cat?.name || '',
-  aliases,
-]
-  .join(' ')
-  .toLowerCase();
-
-function getToolIcon(slug: string, category: string): string {
-  if (/collage|grid-maker|passport|border|round-image/.test(slug)) return 'collage';
-  if (/cut|split|crop|delete-pages|remove-blank/.test(slug)) return 'scissors';
-  if (/merge|join|combine|organizer|rearrange|reorder|pages-per-sheet|extract|add-blank|scan-to-pdf|images-to-pdf/.test(slug)) return 'layers';
-  if (/compress|resize/.test(slug)) return 'minimize';
-  if (/convert|to-jpg|to-png|to-webp|to-mp3|to-pdf|to-text|rotate|flip|reverse|loop/.test(slug)) return 'refresh';
-  if (/qr-code|barcode/.test(slug)) return 'qr';
-  if (/color|background/.test(slug)) return 'palette';
-  if (/compare|diff/.test(slug)) return 'compare';
-  if (/text|meme|watermark|signature|sign|header-footer|page-numbers|edit-pdf|fill-pdf/.test(slug)) return 'type';
-  if (/exif|gps|info|resolution|metadata/.test(slug)) return 'shield';
-  if (/base64|data-uri|favicon|ico/.test(slug)) return 'code';
-  if (/voice-recorder|ringtone/.test(slug)) return 'mic';
-  if (/vocal|karaoke|silence|transparent|remove-white|blur|pixelate|black-and-white|invert|sepia/.test(slug)) return 'wand';
-  if (/bass|volume|fade|speed|slow|reverb|brighten|photo-editor|mixer/.test(slug)) return 'sliders';
-  return category;
-}
-
+const searchText = getToolSearchText(tool);
 const iconName = getToolIcon(tool.slug, tool.category);
 ---
-<a
-  class="tile"
-  href={`/${tool.category}/${tool.slug}/`}
+<div
+  class="tile-wrap"
   data-cat={tool.category}
+  data-slug={tool.slug}
   data-sub={subcat || undefined}
   data-title={tool.title.toLowerCase()}
   data-text={searchText}
 >
-  <div class="tile-top">
-    <span class="ico"><Icon name={iconName} /></span>
-    <div class="tile-badges">
-      {badge && <span class={`tag status-tag ${badge === 'New' ? 'is-new' : 'is-pop'}`}>{badge}</span>}
-      <span class="tag cat-tag">{cat?.name}</span>
+  <a class="tile" href={`/${tool.category}/${tool.slug}/`}>
+    <div class="tile-top">
+      <span class="ico"><Icon name={iconName} /></span>
+      <div class="tile-badges">
+        {badge && <span class={`tag status-tag ${badge === 'New' ? 'is-new' : 'is-pop'}`}>{badge}</span>}
+        <span class="tag cat-tag">{cat?.name}</span>
+      </div>
     </div>
-  </div>
-  <b>{tool.title}</b>
-  <small>{tool.description}</small>
-  <span class="meta">
-    <span class="tag free-tag">Free · In-browser</span>
-    <span class="tile-go" aria-hidden="true"><Icon name="arrowRight" /></span>
-  </span>
-</a>
+    <b>{tool.title}</b>
+    <small>{tool.description}</small>
+    <span class="meta">
+      <span class="tag free-tag">Free · In-browser</span>
+      <span class="tile-go" aria-hidden="true"><Icon name="arrowRight" /></span>
+    </span>
+  </a>
+  <button
+    class="fav-btn"
+    type="button"
+    data-fav={tool.slug}
+    aria-pressed="false"
+    aria-label={`Add ${tool.title} to favorites`}
+    title="Add to favorites"
+  >
+    <Icon name="star" />
+  </button>
+</div>

@@ -2,19 +2,16 @@
 import Layout from '../../layouts/Layout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Icon from '../../components/Icon.astro';
-import { categories, tools } from '../../data/tools.js';
+import { categories } from '../../data/tools.js';
+import { visibleTools, popularSet, recentSet } from '../../utils/catalog.ts';
 
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
 }
 
 const { cat } = Astro.props;
-const visibleTools = tools.filter((t) => !t.hidden);
 const list = visibleTools.filter((t) => t.category === cat.slug);
 const othersCats = categories.filter((c) => c.slug !== cat.slug);
-
-const popularSlugs = new Set(['audio-cutter', 'image-compressor', 'merge-pdf', 'compress-pdf', 'video-cutter', 'images-to-pdf']);
-const newSlugs = new Set(['video-photo-collage-maker', 'qr-code-generator', 'barcode-generator', 'image-diff', 'image-color-picker', 'add-background-to-image']);
 
 const catDetails: Record<string, {
   lead: string;
@@ -101,7 +98,7 @@ const subCounts = Object.fromEntries(
 );
 ---
 <Layout title={`Free Online ${cat.name} Tools – ToolsQube`} description={info.seoDesc}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span><span>{cat.name}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span aria-hidden="true">/</span><span aria-current="page">{cat.name}</span></nav>
 
   <section class="cat-hero" data-cat={cat.slug}>
     <div class="cat-hero-main">
@@ -122,7 +119,7 @@ const subCounts = Object.fromEntries(
       <span class="cat-switch-lbl">Categories</span>
       <div class="cat-switch-list">
         {categories.map((c) => (
-          <a href={`/${c.slug}/`} data-cat={c.slug} class={c.slug === cat.slug ? 'on' : ''}>
+          <a href={`/${c.slug}/`} data-cat={c.slug} class={c.slug === cat.slug ? 'on' : ''} aria-current={c.slug === cat.slug ? 'page' : undefined}>
             <Icon name={c.slug} />
             <span>{c.name}</span>
             <small>{visibleTools.filter((t) => t.category === c.slug).length}</small>
@@ -154,7 +151,7 @@ const subCounts = Object.fromEntries(
         )}
       </div>
       <div class="cat-status-line">
-        <span id="cat-count">Showing {list.length} {cat.name.toLowerCase()} tools</span>
+        <span id="cat-count" role="status" aria-live="polite">Showing {list.length} {cat.name.toLowerCase()} tools</span>
       </div>
     </div>
   )}
@@ -164,7 +161,7 @@ const subCounts = Object.fromEntries(
       <ToolCard
         tool={t}
         subcat={getSubcat(t.slug, cat.slug)}
-        badge={newSlugs.has(t.slug) ? 'New' : popularSlugs.has(t.slug) ? 'Popular' : undefined}
+        badge={recentSet.has(t.slug) ? 'New' : popularSet.has(t.slug) ? 'Popular' : undefined}
       />
     ))}
   </div>
@@ -212,7 +209,7 @@ const subCounts = Object.fromEntries(
     const emptyBox = document.getElementById('cat-empty');
     const resetBtn = document.getElementById('cat-reset');
     if (q && grid) {
-      const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
+      const tiles = [...grid.querySelectorAll<HTMLElement>('.tile-wrap')];
       const chips = [...document.querySelectorAll<HTMLElement>('.cat-filter-wrap .chip')];
       let activeSub = 'all';
 

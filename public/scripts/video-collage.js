@@ -166,9 +166,20 @@
   /* ─── Helpers ───────────────────────────────────────────────────── */
   function ce(tag, cls, html) {
     var el = document.createElement(tag);
+    if (tag === 'button') el.type = 'button';
     if (cls) el.className = cls;
     if (html !== undefined) el.innerHTML = html;
     return el;
+  }
+  function showVcError(msg) {
+    var box = document.getElementById('vc-err');
+    if (box) { box.textContent = msg; box.hidden = false; }
+    if (window.TQ) window.TQ.showError(msg);
+  }
+  function clearVcError() {
+    var box = document.getElementById('vc-err');
+    if (box) { box.hidden = true; box.textContent = ''; }
+    if (window.TQ) window.TQ.clearError();
   }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function isFree() { return state.layoutKey === 'free'; }
@@ -180,6 +191,7 @@
   function getHandleHitSize()  { return Math.max(22, Math.round(Math.min(state.outW, state.outH) / 28)); }
 
   function loadFileIntoCell(cell, file) {
+    clearVcError();
     if (cell.url) URL.revokeObjectURL(cell.url);
     if (cell.el && cell.el.tagName === 'VIDEO') cell.el.src = '';
     cell.file = file;
@@ -188,6 +200,7 @@
     cell.panX = 0; cell.panY = 0; cell.zoom = 1;
     if (cell.type === 'image') {
       var img = new Image();
+      img.onerror = function () { showVcError('Could not load "' + file.name + '". Try JPG, PNG, WebP, or GIF.'); };
       img.src = cell.url;
       cell.el = img;
     } else {
@@ -197,6 +210,7 @@
       vid.muted = cell.muted;
       vid.playsInline = true;
       vid.crossOrigin = 'anonymous';
+      vid.onerror = function () { showVcError('Could not play "' + file.name + '". Try an MP4 or WebM video file.'); };
       vid.play().catch(function () {});
       cell.el = vid;
     }
@@ -321,6 +335,7 @@
     if (state.layoutKey === 'custom' && state.customCells) {
       var cBtn = ce('button', 'vc-layout-btn active');
       cBtn.title = 'Auto ' + state.customCount + ' items';
+      cBtn.setAttribute('aria-pressed', 'true');
       cBtn.dataset.key = 'custom';
       cBtn.appendChild(makeSvgThumb(state.customCells));
       var cLbl = ce('span'); cLbl.textContent = 'Auto (' + state.customCount + ')';
@@ -329,8 +344,10 @@
     }
 
     Object.keys(LAYOUTS).forEach(function (key) {
-      var btn = ce('button', 'vc-layout-btn' + (key === state.layoutKey ? ' active' : ''));
+      var active = key === state.layoutKey;
+      var btn = ce('button', 'vc-layout-btn' + (active ? ' active' : ''));
       btn.title = LAYOUTS[key].name;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       btn.dataset.key = key;
       if (key === 'free') {
         var icon = ce('span', 'vc-free-icon');
@@ -431,15 +448,43 @@
   canvas.width = state.outW; canvas.height = state.outH;
   canvas.style.aspectRatio = state.outW + ' / ' + state.outH;
   canvas.className = 'vc-canvas';
+  canvas.tabIndex = 0;
+  canvas.setAttribute('role', 'application');
+  canvas.setAttribute('aria-label', 'Video and photo collage preview canvas. Drag to pan or move items, scroll to zoom. In Free Arrange mode use arrow keys to move, plus or minus to zoom, Delete to remove.');
   canvasWrap.appendChild(canvas);
   root.appendChild(canvasWrap);
   var ctx = canvas.getContext('2d');
 
+  canvas.addEventListener('keydown', function (e) {
+    if (!isFree()) return;
+    var sel = state.freeItems.filter(function (x) { return x.selected; })[0];
+    if (!sel) return;
+    var step = e.shiftKey ? 24 : 8;
+    if (e.key === 'ArrowLeft')  { sel.x -= step; e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { sel.x += step; e.preventDefault(); }
+    else if (e.key === 'ArrowUp')    { sel.y -= step; e.preventDefault(); }
+    else if (e.key === 'ArrowDown')  { sel.y += step; e.preventDefault(); }
+    else if (e.key === '+' || e.key === '=') { sel.w *= 1.06; sel.h *= 1.06; e.preventDefault(); }
+    else if (e.key === '-') { sel.w = Math.max(40, sel.w * 0.94); sel.h = Math.max(30, sel.h * 0.94); e.preventDefault(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') {
+      URL.revokeObjectURL(sel.url);
+      if (sel.el && sel.el.tagName === 'VIDEO') sel.el.src = '';
+      state.freeItems = state.freeItems.filter(function (x) { return x.id !== sel.id; });
+      renderFreeList();
+      e.preventDefault();
+    } else if (e.key === 'Escape') {
+      sel.selected = false;
+      renderFreeList();
+    }
+  });
+
   /* Export */
   var exportSection = ce('div', 'vc-section vc-export-section');
   exportSection.innerHTML =
-    '<button id="vc-rec-btn" class="vc-btn-primary">⏺ Record &amp; Export</button>' +
-    '<span id="vc-rec-status"></span><div id="vc-result"></div>';
+    '<div id="vc-err" class="tq-error-alert" role="alert" hidden></div>' +
+    '<button type="button" id="vc-rec-btn" class="vc-btn-primary">⏺ Record &amp; Export</button>' +
+    '<progress id="vc-rec-prog" max="100" value="0" hidden></progress>' +
+    '<span id="vc-rec-status" role="status" aria-live="polite"></span><div id="vc-result"></div>';
   root.appendChild(exportSection);
 
   document.getElementById('vc-rec-btn').addEventListener('click', toggleRecord);
@@ -916,8 +961,17 @@
   function toggleRecord() { isRecording ? stopRecord() : startRecord(); }
 
   function startRecord() {
-    if (!window.MediaRecorder) { alert('MediaRecorder not supported.'); return; }
+    clearVcError();
+    if (!window.MediaRecorder) {
+      showVcError('Video export requires MediaRecorder, which is not supported in this browser. Please try Chrome, Edge, or Firefox.');
+      return;
+    }
     var items = isFree() ? state.freeItems : state.cells;
+    var hasMedia = items.some(function (it) { return !!it.el; });
+    if (!hasMedia) {
+      showVcError('Please add at least one photo or video to the collage before recording.');
+      return;
+    }
     var maxDur = 0;
     items.forEach(function (it) {
       var el = it.el;
@@ -993,14 +1047,18 @@
 
     isRecording = true;
     document.getElementById('vc-rec-btn').textContent = '⏹ Stop Recording';
+    var progEl = document.getElementById('vc-rec-prog');
+    if (progEl) { progEl.value = 0; progEl.hidden = false; }
     mediaRecorder.start(100); drawExp();
 
     var elapsed = 0, interval = 200;
     var timer = setInterval(function () {
       if (!isRecording) { clearInterval(timer); return; }
       elapsed += interval;
+      var pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+      if (progEl) progEl.value = pct;
       var rem = Math.ceil((totalMs - elapsed) / 1000);
-      setStatus('Recording... ' + (rem > 0 ? rem + 's remaining' : ''));
+      setStatus('Recording... ' + pct + '% (' + (rem > 0 ? rem + 's remaining' : 'finishing') + ')');
       if (elapsed >= totalMs) { clearInterval(timer); stopRecord(); }
     }, interval);
   }
@@ -1008,6 +1066,8 @@
   function stopRecord() {
     if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
     isRecording = false;
+    var progEl = document.getElementById('vc-rec-prog');
+    if (progEl) progEl.hidden = true;
     var items = isFree() ? state.freeItems : state.cells;
     items.forEach(function (it) { if (it.type === 'video' && it.el) it.el.pause(); });
     document.getElementById('vc-rec-btn').textContent = '⏺ Record & Export';

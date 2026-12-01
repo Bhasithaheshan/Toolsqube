@@ -47,10 +47,12 @@ const PL = {
     <canvas id="pv" style="max-width:100%;max-height:420px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block;margin-bottom:12px"></canvas>
     <a id="dl" style="text-decoration:none;display:inline-block;padding:12px 20px;border-radius:12px;background:var(--acc);color:var(--accink);font-weight:700">Download</a></div>`,
   async finish(bytes, fname, text, previewPage, noPreview){
+    if(window.TQ) window.TQ.showProgress("Preparing PDF download...", 95, fname);
     const blob = new Blob([bytes], {type:"application/pdf"}); if(PL.url) URL.revokeObjectURL(PL.url); PL.url = URL.createObjectURL(blob);
     $("dl").href = PL.url; $("dl").download = fname; $("dl").textContent = "Download " + fname;
     $("res").textContent = text + " (" + PL.sz(blob.size) + ")"; $("out").hidden = false;
     if(noPreview) $("pv").hidden = true; else try{ await PL.preview(bytes, previewPage || 1, $("pv"), 420); }catch(e){ $("pv").hidden = true; }
+    if(window.TQ) window.TQ.hideProgress();
     $("dl").click(); $("out").scrollIntoView({behavior:"smooth"});
   },
   PVCSS: `<style>

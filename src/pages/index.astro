@@ -2,30 +2,17 @@
 import Layout from '../layouts/Layout.astro';
 import ToolCard from '../components/ToolCard.astro';
 import Icon from '../components/Icon.astro';
-import { categories, tools } from '../data/tools.js';
+import { categories } from '../data/tools.js';
+import {
+  visibleTools,
+  popularByCategory,
+  recentAddedSlugs,
+  popularSet,
+  recentSet,
+  getToolsBySlugs,
+} from '../utils/catalog.ts';
 
-const visibleTools = tools.filter((t) => !t.hidden);
-const bySlug = (slugs: string[]) =>
-  slugs.map((s) => visibleTools.find((t) => t.slug === s)).filter(Boolean);
-
-const popularTools = bySlug([
-  'audio-cutter',
-  'image-compressor',
-  'merge-pdf',
-  'compress-pdf',
-  'video-cutter',
-  'images-to-pdf',
-]);
-
-const recentTools = bySlug([
-  'video-photo-collage-maker',
-  'qr-code-generator',
-  'barcode-generator',
-  'image-diff',
-  'image-color-picker',
-  'add-background-to-image',
-]);
-
+const recentTools = getToolsBySlugs(recentAddedSlugs);
 const quickTerms = ['collage', 'compress', 'mp3', 'merge', 'resize', 'qr', 'crop', 'watermark'];
 
 const catMeta: Record<string, string> = {
@@ -34,18 +21,25 @@ const catMeta: Record<string, string> = {
   image: 'Resize, compress, crop, QR & barcode, color picker & diff',
   pdf: 'Merge, split, compress, sign, watermark & rearrange pages',
 };
+
 const counts = Object.fromEntries(
   categories.map((c) => [c.slug, visibleTools.filter((t) => t.category === c.slug).length])
 );
+
+const categorySections = categories.map((c) => ({
+  ...c,
+  total: counts[c.slug],
+  tools: getToolsBySlugs(popularByCategory[c.slug] || []),
+}));
 ---
 <Layout title="ToolsQube – Free Online Audio, Video, Image & PDF Tools">
-  <section class="hero">
+  <section class="hero" aria-label="Introduction">
     <div class="hero-copy">
       <span class="hero-badge"><Icon name="lock" />100% private · Runs in your browser</span>
       <h1>Every media &amp; PDF tool, right in your browser.</h1>
       <p>Edit audio, create 9:16 video collages, transform photos, and manage PDFs directly on your device. No uploads, no accounts, zero waiting.</p>
       <div class="cta">
-        <a class="btn" href="#tools"><Icon name="grid" />Explore {visibleTools.length} tools</a>
+        <a class="btn" href="#tools"><Icon name="search" />Find a tool ({visibleTools.length})</a>
         <a class="btn ghost" href="/video/video-photo-collage-maker/"><Icon name="collage" />Video Collage Maker</a>
       </div>
     </div>
@@ -70,39 +64,14 @@ const counts = Object.fromEntries(
     </div>
   </section>
 
-  <section class="home-sec" aria-labelledby="sec-popular">
+  <!-- Quick Search & Category Filter across all tools -->
+  <section class="home-sec" id="tools" aria-labelledby="sec-find">
     <div class="sec-head">
       <div>
-        <h2 class="sec sec-ico" id="sec-popular"><Icon name="star" />Popular tools</h2>
-        <p class="sec-sub">Most-used everyday tools across audio, video, image, and PDF.</p>
+        <h2 class="sec" id="sec-find">Find a tool</h2>
+        <p class="sec-sub">Search across all {visibleTools.length} browser tools by name, format, or task.</p>
       </div>
-      <a class="sec-link" href="#tools">View all {visibleTools.length} <Icon name="arrowRight" /></a>
-    </div>
-    <div class="grid">
-      {popularTools.map((t) => <ToolCard tool={t} badge="Popular" />)}
-    </div>
-  </section>
-
-  <section class="home-sec" aria-labelledby="sec-recent">
-    <div class="sec-head">
-      <div>
-        <h2 class="sec sec-ico" id="sec-recent"><Icon name="sparkles" />Recently added</h2>
-        <p class="sec-sub">Newest browser tools added to ToolsQube, including 9:16 video collages.</p>
-      </div>
-      <span class="sec-count">{recentTools.length} new</span>
-    </div>
-    <div class="grid">
-      {recentTools.map((t) => <ToolCard tool={t} badge="New" />)}
-    </div>
-  </section>
-
-  <section class="home-sec" id="tools" aria-labelledby="sec-all">
-    <div class="sec-head">
-      <div>
-        <h2 class="sec" id="sec-all">Browse all tools</h2>
-        <p class="sec-sub">Search by tool name, format (MP3, JPG, WebM, PDF), or task.</p>
-      </div>
-      <span class="sec-count" id="shown-count">{visibleTools.length} tools</span>
+      <span class="sec-count" id="shown-count" role="status" aria-live="polite">{visibleTools.length} tools available</span>
     </div>
 
     <div class="finder">
@@ -131,12 +100,86 @@ const counts = Object.fromEntries(
       ))}
     </div>
 
-    <div class="grid" id="grid">{visibleTools.map((t) => <ToolCard tool={t} />)}</div>
-    <div class="empty" id="empty" hidden>
-      <p style="margin:0 0 12px">No tool matches "<strong id="empty-q"></strong>". Try another keyword or clear the filter.</p>
-      <button class="btn ghost empty-btn" id="reset-search" type="button">Reset search &amp; filters</button>
+    <!-- Shown only when searching or filtering by category -->
+    <div id="search-results-sec" hidden>
+      <div class="grid" id="grid">
+        {visibleTools.map((t) => (
+          <ToolCard
+            tool={t}
+            badge={recentSet.has(t.slug) ? 'New' : popularSet.has(t.slug) ? 'Popular' : undefined}
+          />
+        ))}
+      </div>
+      <div class="empty" id="empty" hidden>
+        <p style="margin:0 0 12px">No tool matches "<strong id="empty-q"></strong>". Try another keyword or clear the filter.</p>
+        <button class="btn ghost empty-btn" id="reset-search" type="button">Reset search &amp; filters</button>
+      </div>
     </div>
   </section>
+
+  <!-- Personalized Sections (saved in localStorage) -->
+  <section class="home-sec" id="fav-sec" aria-labelledby="sec-favs" hidden>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec sec-ico" id="sec-favs"><Icon name="star" />Favorite tools</h2>
+        <p class="sec-sub">Pinned tools saved locally in your browser.</p>
+      </div>
+      <button class="sec-action-btn" id="fav-clear" type="button">Clear favorites</button>
+    </div>
+    <div class="grid" id="fav-grid"></div>
+  </section>
+
+  <section class="home-sec" id="recent-sec" aria-labelledby="sec-used" hidden>
+    <div class="sec-head">
+      <div>
+        <h2 class="sec sec-ico" id="sec-used"><Icon name="refresh" />Recently used</h2>
+        <p class="sec-sub">Pick up right where you left off on this device.</p>
+      </div>
+      <button class="sec-action-btn" id="recent-clear" type="button">Clear history</button>
+    </div>
+    <div class="grid" id="recent-grid"></div>
+  </section>
+
+  <!-- Curated Home View (hidden while searching) -->
+  <div id="curated-home">
+    <section class="home-sec" aria-labelledby="sec-recent">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec sec-ico" id="sec-recent"><Icon name="sparkles" />Recently added</h2>
+          <p class="sec-sub">Newest browser tools added to ToolsQube, including 9:16 video collages.</p>
+        </div>
+        <span class="sec-count">{recentTools.length} new</span>
+      </div>
+      <div class="grid">
+        {recentTools.map((t) => <ToolCard tool={t} badge="New" />)}
+      </div>
+    </section>
+
+    {categorySections.map((cat) => (
+      <section class="home-sec cat-home-sec" data-cat={cat.slug} aria-labelledby={`sec-cat-${cat.slug}`}>
+        <div class="sec-head">
+          <div class="cat-sec-title">
+            <span class="cat-sec-ico" aria-hidden="true"><Icon name={cat.slug} /></span>
+            <div>
+              <h2 class="sec" id={`sec-cat-${cat.slug}`}>Popular {cat.name} tools</h2>
+              <p class="sec-sub">{catMeta[cat.slug]}</p>
+            </div>
+          </div>
+          <a class="view-all-btn" href={`/${cat.slug}/`} data-cat={cat.slug}>
+            View all {cat.total} {cat.name} tools <Icon name="arrowRight" />
+          </a>
+        </div>
+        <div class="grid">
+          {cat.tools.map((t) => (
+            <ToolCard
+              tool={t}
+              badge={recentSet.has(t.slug) ? 'New' : undefined}
+            />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 
   <section class="trust" aria-label="Why ToolsQube">
     <div class="trust-card">
@@ -158,8 +201,10 @@ const counts = Object.fromEntries(
   const q = document.getElementById('q') as HTMLInputElement;
   const clearBtn = document.getElementById('q-clear') as HTMLButtonElement;
   const kbdHint = document.getElementById('q-kbd');
+  const resultsSec = document.getElementById('search-results-sec')!;
+  const curatedHome = document.getElementById('curated-home')!;
   const grid = document.getElementById('grid')!;
-  const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
+  const tiles = [...grid.querySelectorAll<HTMLElement>('.tile-wrap')];
   const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
   const quickTags = [...document.querySelectorAll<HTMLElement>('.quick-tag')];
   const countEl = document.getElementById('shown-count');
@@ -171,8 +216,19 @@ const counts = Object.fromEntries(
   function apply() {
     const raw = q.value.trim();
     const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    const filtering = terms.length > 0 || cat !== 'all';
+
     clearBtn.hidden = !raw;
     if (kbdHint) kbdHint.hidden = !!raw;
+
+    resultsSec.hidden = !filtering;
+    curatedHome.hidden = filtering;
+
+    if (!filtering) {
+      if (countEl) countEl.textContent = `${tiles.length} tools available`;
+      emptyBox.hidden = true;
+      return;
+    }
 
     const scored: { el: HTMLElement; score: number }[] = [];
     tiles.forEach((t) => {
@@ -204,7 +260,7 @@ const counts = Object.fromEntries(
     }
 
     if (countEl) {
-      countEl.textContent = `${scored.length} ${scored.length === 1 ? 'tool' : 'tools'}`;
+      countEl.textContent = `${scored.length} ${scored.length === 1 ? 'tool' : 'tools'} found`;
     }
     emptyQ.textContent = raw || cat;
     emptyBox.hidden = scored.length > 0;

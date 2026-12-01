@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { categories, tools } from '../../data/tools.js';
 import { site } from '../../data/site.js';
+import { getRelatedTools } from '../../utils/catalog.ts';
 
 export function getStaticPaths() {
   return tools.map((t) => ({ params: { category: t.category, slug: t.slug }, props: { tool: t } }));
@@ -12,7 +13,8 @@ export function getStaticPaths() {
 const { tool } = Astro.props;
 const v = Date.now(); // every deploy gets a new number, so browsers always load the newest scripts
 const cat = categories.find((c) => c.slug === tool.category);
-const others = tools.filter((t) => t.slug !== tool.slug && !t.hidden);
+const related = getRelatedTools(tool, 6);
+const afterUseTop = related.slice(0, 3);
 const sizeLinks = tool.group ? tools.filter((t) => t.group === tool.group && t.slug !== tool.slug) : [];
 const url = new URL(`/${tool.category}/${tool.slug}/`, site.url).href;
 const ld = [
@@ -30,13 +32,58 @@ const ld = [
 ---
 <Layout title={tool.seoTitle} description={tool.description} noindex={tool.hidden ?? false}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} is:inline></script>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span><a href={`/${cat.slug}/`}>{cat.name}</a><span>/</span><span>{tool.title}</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span aria-hidden="true">/</span><a href={`/${cat.slug}/`}>{cat.name}</a><span aria-hidden="true">/</span><span aria-current="page">{tool.title}</span></nav>
   <div class="pagehead" data-cat={tool.category}>
     <span class="ico"><Icon name={tool.category} /></span>
     <div><h1>{tool.title}</h1><p>{tool.intro}</p></div>
   </div>
-  <p style="margin:0 0 18px"><span class="pill"><Icon name="lock" />Runs on your device. Nothing is uploaded.</span></p>
-  <div class={`toolbox${tool.wide ? " wide" : ""}`}><div id="tool" data-preset={tool.preset ? JSON.stringify(tool.preset) : undefined}></div></div>
+  <div class="tool-meta-bar">
+    <span class="pill"><Icon name="lock" />Runs on your device. Nothing is uploaded.</span>
+    <button
+      id="page-fav-btn"
+      class="page-fav-btn"
+      type="button"
+      data-fav={tool.slug}
+      aria-pressed="false"
+      aria-label={`Add ${tool.title} to favorites`}
+    >
+      <Icon name="star" /><span>Save to favorites</span>
+    </button>
+  </div>
+
+  <div id="tq-file-progress" class="tq-progress-box" role="status" aria-live="polite" hidden>
+    <div class="tq-progress-head">
+      <strong id="tq-progress-label">Processing file...</strong>
+      <span id="tq-progress-meta"></span>
+    </div>
+    <progress id="tq-progress-bar" max="100"></progress>
+  </div>
+
+  <div id="tq-error-alert" class="tq-error-alert" role="alert" hidden></div>
+
+  <div class={`toolbox${tool.wide ? " wide" : ""}`}>
+    <div
+      id="tool"
+      data-preset={tool.preset ? JSON.stringify(tool.preset) : undefined}
+      data-tool-slug={tool.slug}
+      data-tool-title={tool.title}
+      data-tool-cat={tool.category}
+    ></div>
+  </div>
+
+  <section id="after-use-related" class="after-use-box" aria-labelledby="after-use-heading" hidden>
+    <div class="sec-head" style="margin-bottom:12px">
+      <div>
+        <h2 class="sec" id="after-use-heading" style="margin:0;font-size:1.15rem">Ready for the next step? Related tools</h2>
+        <p class="sec-sub">Continue editing your file locally in your browser.</p>
+      </div>
+      <a class="sec-link" href={`/${cat.slug}/`}>All {cat.name} tools <Icon name="arrowRight" /></a>
+    </div>
+    <div class="grid after-use-grid">
+      {afterUseTop.map((t) => <ToolCard tool={t} />)}
+    </div>
+  </section>
+
   {(tool.libs || []).map((l) => <script is:inline src={l.startsWith('/scripts/') ? `${l}?v=${v}` : l}></script>)}
   <script is:inline src={`/scripts/common.js?v=${v}`}></script>
   <script is:inline src={`/scripts/${tool.script}?v=${v}`}></script>
@@ -64,10 +111,16 @@ const ld = [
 
   <AdSlot />
 
-  {others.length > 0 && (
-    <>
-      <h2 class="sec">More tools</h2>
-      <div class="grid">{others.map((t) => <ToolCard tool={t} />)}</div>
-    </>
+  {related.length > 0 && (
+    <section class="home-sec" aria-labelledby="related-sec-title">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec" id="related-sec-title">Related tools</h2>
+          <p class="sec-sub">More free browser tools you may find useful next.</p>
+        </div>
+        <a class="sec-link" href={`/${cat.slug}/`}>View all {cat.name} tools <Icon name="arrowRight" /></a>
+      </div>
+      <div class="grid">{related.map((t) => <ToolCard tool={t} />)}</div>
+    </section>
   )}
 </Layout>
