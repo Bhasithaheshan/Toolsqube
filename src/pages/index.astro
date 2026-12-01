@@ -5,6 +5,29 @@ import Icon from '../components/Icon.astro';
 import { categories, tools } from '../data/tools.js';
 
 const visibleTools = tools.filter((t) => !t.hidden);
+const bySlug = (slugs: string[]) =>
+  slugs.map((s) => visibleTools.find((t) => t.slug === s)).filter(Boolean);
+
+const popularTools = bySlug([
+  'audio-cutter',
+  'image-compressor',
+  'merge-pdf',
+  'compress-pdf',
+  'video-cutter',
+  'images-to-pdf',
+]);
+
+const recentTools = bySlug([
+  'video-photo-collage-maker',
+  'qr-code-generator',
+  'barcode-generator',
+  'image-diff',
+  'image-color-picker',
+  'add-background-to-image',
+]);
+
+const quickTerms = ['collage', 'compress', 'mp3', 'merge', 'resize', 'qr', 'crop', 'watermark'];
+
 const catMeta: Record<string, string> = {
   audio: 'Split, cut, join, bass boost, vocal remover & converter',
   video: '9:16 photo & video collage maker, video cutter & trimmer',
@@ -47,27 +70,73 @@ const counts = Object.fromEntries(
     </div>
   </section>
 
-  <div class="sec-head" id="tools">
-    <h2 class="sec">Browse all tools</h2>
-    <span class="sec-count" id="shown-count">{visibleTools.length} tools</span>
-  </div>
+  <section class="home-sec" aria-labelledby="sec-popular">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec sec-ico" id="sec-popular"><Icon name="star" />Popular tools</h2>
+        <p class="sec-sub">Most-used everyday tools across audio, video, image, and PDF.</p>
+      </div>
+      <a class="sec-link" href="#tools">View all {visibleTools.length} <Icon name="arrowRight" /></a>
+    </div>
+    <div class="grid">
+      {popularTools.map((t) => <ToolCard tool={t} badge="Popular" />)}
+    </div>
+  </section>
 
-  <div class="finder">
-    <label class="search" for="q" style="margin:0"><Icon name="search" /><input id="q" type="search" placeholder="Search tools, e.g. collage, compress, merge, qr" autocomplete="off" /></label>
-    <div class="chips" role="group" aria-label="Filter by category">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">All <span class="chip-n">{visibleTools.length}</span></button>
-      {categories.map((c) => (
-        <button class="chip" type="button" data-f={c.slug} data-cat={c.slug} aria-pressed="false">
-          <span class="chip-dot" aria-hidden="true"></span>
-          {c.name}
-          <span class="chip-n">{counts[c.slug]}</span>
-        </button>
+  <section class="home-sec" aria-labelledby="sec-recent">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec sec-ico" id="sec-recent"><Icon name="sparkles" />Recently added</h2>
+        <p class="sec-sub">Newest browser tools added to ToolsQube, including 9:16 video collages.</p>
+      </div>
+      <span class="sec-count">{recentTools.length} new</span>
+    </div>
+    <div class="grid">
+      {recentTools.map((t) => <ToolCard tool={t} badge="New" />)}
+    </div>
+  </section>
+
+  <section class="home-sec" id="tools" aria-labelledby="sec-all">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec" id="sec-all">Browse all tools</h2>
+        <p class="sec-sub">Search by tool name, format (MP3, JPG, WebM, PDF), or task.</p>
+      </div>
+      <span class="sec-count" id="shown-count">{visibleTools.length} tools</span>
+    </div>
+
+    <div class="finder">
+      <div class="search">
+        <Icon name="search" />
+        <input id="q" type="search" placeholder="Search tools, e.g. collage, compress, mp4 to mp3, qr..." autocomplete="off" aria-label="Search all tools" />
+        <kbd class="search-kbd" id="q-kbd" aria-hidden="true">/</kbd>
+        <button class="search-clear" id="q-clear" type="button" aria-label="Clear search" hidden><Icon name="close" /></button>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All <span class="chip-n">{visibleTools.length}</span></button>
+        {categories.map((c) => (
+          <button class="chip" type="button" data-f={c.slug} data-cat={c.slug} aria-pressed="false">
+            <span class="chip-dot" aria-hidden="true"></span>
+            {c.name}
+            <span class="chip-n">{counts[c.slug]}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="quick-tags" aria-label="Popular searches">
+      <span class="quick-lbl">Try:</span>
+      {quickTerms.map((term) => (
+        <button class="quick-tag" type="button" data-q={term}>{term}</button>
       ))}
     </div>
-  </div>
 
-  <div class="grid" id="grid">{visibleTools.map((t) => <ToolCard tool={t} />)}</div>
-  <p class="empty" id="empty" hidden>No tool matches that search. Try a different word.</p>
+    <div class="grid" id="grid">{visibleTools.map((t) => <ToolCard tool={t} />)}</div>
+    <div class="empty" id="empty" hidden>
+      <p style="margin:0 0 12px">No tool matches "<strong id="empty-q"></strong>". Try another keyword or clear the filter.</p>
+      <button class="btn ghost empty-btn" id="reset-search" type="button">Reset search &amp; filters</button>
+    </div>
+  </section>
 
   <section class="trust" aria-label="Why ToolsQube">
     <div class="trust-card">
@@ -87,25 +156,101 @@ const counts = Object.fromEntries(
 
 <script>
   const q = document.getElementById('q') as HTMLInputElement;
-  const tiles = [...document.querySelectorAll<HTMLElement>('#grid .tile')];
+  const clearBtn = document.getElementById('q-clear') as HTMLButtonElement;
+  const kbdHint = document.getElementById('q-kbd');
+  const grid = document.getElementById('grid')!;
+  const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
   const chips = [...document.querySelectorAll<HTMLElement>('.chip')];
+  const quickTags = [...document.querySelectorAll<HTMLElement>('.quick-tag')];
   const countEl = document.getElementById('shown-count');
+  const emptyBox = document.getElementById('empty')!;
+  const emptyQ = document.getElementById('empty-q')!;
+  const resetBtn = document.getElementById('reset-search');
   let cat = 'all';
+
   function apply() {
-    const term = q.value.trim().toLowerCase();
-    let shown = 0;
+    const raw = q.value.trim();
+    const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    clearBtn.hidden = !raw;
+    if (kbdHint) kbdHint.hidden = !!raw;
+
+    const scored: { el: HTMLElement; score: number }[] = [];
     tiles.forEach((t) => {
-      const ok = (cat === 'all' || t.dataset.cat === cat) && (!term || t.dataset.text!.includes(term));
-      t.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+      const catOk = cat === 'all' || t.dataset.cat === cat;
+      const text = t.dataset.text || '';
+      const title = t.dataset.title || '';
+      const match = catOk && terms.every((w) => text.includes(w));
+      if (match) {
+        let score = 0;
+        if (terms.length) {
+          const phrase = terms.join(' ');
+          if (title === phrase) score = 4;
+          else if (title.startsWith(phrase)) score = 3;
+          else if (terms.every((w) => title.includes(w))) score = 2;
+          else score = 1;
+        }
+        t.style.display = '';
+        scored.push({ el: t, score });
+      } else {
+        t.style.display = 'none';
+      }
     });
-    if (countEl) countEl.textContent = `${shown} ${shown === 1 ? 'tool' : 'tools'}`;
-    document.getElementById('empty')!.hidden = shown > 0;
+
+    if (terms.length) {
+      scored.sort((a, b) => b.score - a.score);
+      scored.forEach(({ el }) => grid.appendChild(el));
+    } else {
+      tiles.forEach((el) => grid.appendChild(el));
+    }
+
+    if (countEl) {
+      countEl.textContent = `${scored.length} ${scored.length === 1 ? 'tool' : 'tools'}`;
+    }
+    emptyQ.textContent = raw || cat;
+    emptyBox.hidden = scored.length > 0;
   }
+
   q.addEventListener('input', apply);
-  chips.forEach((c) => c.addEventListener('click', () => {
-    cat = c.dataset.f!;
-    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+  clearBtn.addEventListener('click', () => {
+    q.value = '';
     apply();
-  }));
+    q.focus();
+  });
+
+  chips.forEach((c) =>
+    c.addEventListener('click', () => {
+      cat = c.dataset.f!;
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      apply();
+    })
+  );
+
+  quickTags.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      q.value = btn.dataset.q || '';
+      cat = 'all';
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === 'all')));
+      apply();
+      q.focus();
+    })
+  );
+
+  resetBtn?.addEventListener('click', () => {
+    q.value = '';
+    cat = 'all';
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === 'all')));
+    apply();
+    q.focus();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement?.tagName || '').toLowerCase();
+    if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+      e.preventDefault();
+      q.focus();
+    } else if (e.key === 'Escape' && document.activeElement === q && q.value) {
+      q.value = '';
+      apply();
+    }
+  });
 </script>

@@ -7,14 +7,246 @@ import { categories, tools } from '../../data/tools.js';
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
 }
+
 const { cat } = Astro.props;
-const list = tools.filter((t) => t.category === cat.slug && !t.hidden);
+const visibleTools = tools.filter((t) => !t.hidden);
+const list = visibleTools.filter((t) => t.category === cat.slug);
+const othersCats = categories.filter((c) => c.slug !== cat.slug);
+
+const popularSlugs = new Set(['audio-cutter', 'image-compressor', 'merge-pdf', 'compress-pdf', 'video-cutter', 'images-to-pdf']);
+const newSlugs = new Set(['video-photo-collage-maker', 'qr-code-generator', 'barcode-generator', 'image-diff', 'image-color-picker', 'add-background-to-image']);
+
+const catDetails: Record<string, {
+  lead: string;
+  seoDesc: string;
+  subcats: { id: string; label: string }[];
+  highlights: { icon: string; title: string; text: string }[];
+}> = {
+  audio: {
+    lead: 'Cut, split, join, boost bass, remove vocals, convert formats, and record audio right inside your browser.',
+    seoDesc: 'Free online audio tools: cut, split, join, convert MP3/WAV, boost bass, remove vocals, and apply effects without uploading.',
+    subcats: [
+      { id: 'cut', label: 'Cut & Trim' },
+      { id: 'fx', label: 'Effects & Mix' },
+      { id: 'conv', label: 'Convert & Record' },
+    ],
+    highlights: [
+      { icon: 'lock', title: 'Private audio processing', text: 'Podcasts, voice notes, and music tracks stay strictly on your device.' },
+      { icon: 'zap', title: 'Instant waveform editing', text: 'No waiting to upload large WAV or MP3 recordings before you start.' },
+      { icon: 'check', title: 'Clean WAV & MP3 exports', text: 'Download processed tracks immediately with zero watermarks.' },
+    ],
+  },
+  video: {
+    lead: 'Create 9:16 photo & video collages with per-clip sound control or trim video clips directly in your browser.',
+    seoDesc: 'Free online video tools: 9:16 photo and video collage maker and browser video cutter with no uploads.',
+    subcats: [],
+    highlights: [
+      { icon: 'collage', title: '9:16 & Free Arrange', text: 'Build vertical Reels, Shorts, and TikTok collages mixing photos and videos.' },
+      { icon: 'lock', title: 'Zero video upload wait', text: 'Large video files render locally in your browser without server queues.' },
+      { icon: 'check', title: 'Direct WebM & MP4 output', text: 'Record and download your final collage or trimmed clip straight to disk.' },
+    ],
+  },
+  image: {
+    lead: 'Resize, compress, crop, convert formats, generate QR codes & barcodes, pick colors, and edit photos privately.',
+    seoDesc: 'Free online image tools: resize, compress, crop, convert PNG/JPG/WebP, QR & barcode generator, color picker, and photo editor.',
+    subcats: [
+      { id: 'size', label: 'Resize & Layout' },
+      { id: 'edit', label: 'Crop & Edit' },
+      { id: 'util', label: 'Convert & Generators' },
+    ],
+    highlights: [
+      { icon: 'lock', title: 'Photos stay on device', text: 'Personal photos, IDs, and signatures are never uploaded to external servers.' },
+      { icon: 'palette', title: 'Pixel-accurate tools', text: 'Inspect exact HEX/RGB colors, compare diffs, or strip hidden EXIF/GPS data.' },
+      { icon: 'zap', title: 'Fast batch-ready canvas', text: 'Resize to exact KB targets or build collages and QR codes in seconds.' },
+    ],
+  },
+  pdf: {
+    lead: 'Merge, split, compress, sign, watermark, rotate, rearrange pages, and convert PDF documents 100% locally.',
+    seoDesc: 'Free online PDF tools: merge, split, compress, sign, rotate, rearrange pages, and convert PDFs privately in your browser.',
+    subcats: [
+      { id: 'org', label: 'Organize & Merge' },
+      { id: 'conv', label: 'Convert & Extract' },
+      { id: 'edit', label: 'Edit, Compress & Sign' },
+    ],
+    highlights: [
+      { icon: 'lock', title: 'Confidential PDFs stay safe', text: 'Contracts, forms, and scans never leave your computer or phone.' },
+      { icon: 'layers', title: 'Full page control', text: 'Reorder, delete, extract, or combine multiple PDFs and images effortlessly.' },
+      { icon: 'check', title: 'No daily file limits', text: 'Process as many pages and documents as you need, completely free.' },
+    ],
+  },
+};
+
+function getSubcat(slug: string, category: string): string {
+  if (category === 'audio') {
+    if (/splitter|cutter|joiner|looper|silence/.test(slug)) return 'cut';
+    if (/converter|recorder|ringtone/.test(slug)) return 'conv';
+    return 'fx';
+  }
+  if (category === 'image') {
+    if (/resizer|compressor|splitter|merge|collage|passport/.test(slug)) return 'size';
+    if (/converter|favicon|exif|info|base64|svg|compare|signature|palette|color-picker|qr|barcode/.test(slug)) return 'util';
+    return 'edit';
+  }
+  if (category === 'pdf') {
+    if (/organizer|split|rearrange|blank|merge|pages-per-sheet|extract/.test(slug)) return 'org';
+    if (/images-to-pdf|pdf-to-jpg|pdf-to-text|text-to-pdf|scan-to-pdf/.test(slug)) return 'conv';
+    return 'edit';
+  }
+  return 'all';
+}
+
+const info = catDetails[cat.slug];
+const subCounts = Object.fromEntries(
+  info.subcats.map((s) => [s.id, list.filter((t) => getSubcat(t.slug, cat.slug) === s.id).length])
+);
 ---
-<Layout title={`Free online ${cat.name.toLowerCase()} tools – ToolsQube`} description={`Free ${cat.name.toLowerCase()} tools that run in your browser.`}>
+<Layout title={`Free Online ${cat.name} Tools – ToolsQube`} description={info.seoDesc}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span><span>{cat.name}</span></nav>
-  <div class="pagehead" data-cat={cat.slug}>
-    <span class="ico"><Icon name={cat.slug} /></span>
-    <div><h1>{cat.name} tools</h1><p>Free {cat.name.toLowerCase()} tools that run in your browser.</p></div>
+
+  <section class="cat-hero" data-cat={cat.slug}>
+    <div class="cat-hero-main">
+      <div class="pagehead" data-cat={cat.slug} style="margin-bottom:14px">
+        <span class="ico"><Icon name={cat.slug} /></span>
+        <div>
+          <span class="cat-kicker">{list.length} free {cat.name.toLowerCase()} {list.length === 1 ? 'tool' : 'tools'}</span>
+          <h1>{cat.name} tools</h1>
+        </div>
+      </div>
+      <p class="cat-lead">{info.lead}</p>
+      <div class="cat-meta-row">
+        <span class="pill"><Icon name="lock" />Runs on your device · Nothing uploaded</span>
+      </div>
+    </div>
+
+    <div class="cat-switch" aria-label="Switch category">
+      <span class="cat-switch-lbl">Categories</span>
+      <div class="cat-switch-list">
+        {categories.map((c) => (
+          <a href={`/${c.slug}/`} data-cat={c.slug} class={c.slug === cat.slug ? 'on' : ''}>
+            <Icon name={c.slug} />
+            <span>{c.name}</span>
+            <small>{visibleTools.filter((t) => t.category === c.slug).length}</small>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {list.length > 4 && (
+    <div class="cat-filter-wrap">
+      <div class="finder">
+        <div class="search">
+          <Icon name="search" />
+          <input id="cat-q" type="search" placeholder={`Search ${list.length} ${cat.name.toLowerCase()} tools...`} autocomplete="off" aria-label={`Search ${cat.name} tools`} />
+          <button class="search-clear" id="cat-q-clear" type="button" aria-label="Clear search" hidden><Icon name="close" /></button>
+        </div>
+        {info.subcats.length > 0 && (
+          <div class="chips" role="group" aria-label={`Filter ${cat.name} tools`}>
+            <button class="chip" type="button" data-sub="all" data-cat={cat.slug} aria-pressed="true">
+              All <span class="chip-n">{list.length}</span>
+            </button>
+            {info.subcats.map((s) => (
+              <button class="chip" type="button" data-sub={s.id} data-cat={cat.slug} aria-pressed="false">
+                {s.label} <span class="chip-n">{subCounts[s.id]}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div class="cat-status-line">
+        <span id="cat-count">Showing {list.length} {cat.name.toLowerCase()} tools</span>
+      </div>
+    </div>
+  )}
+
+  <div class="grid" id="cat-grid">
+    {list.map((t) => (
+      <ToolCard
+        tool={t}
+        subcat={getSubcat(t.slug, cat.slug)}
+        badge={newSlugs.has(t.slug) ? 'New' : popularSlugs.has(t.slug) ? 'Popular' : undefined}
+      />
+    ))}
   </div>
-  <div class="grid">{list.map((t) => <ToolCard tool={t} />)}</div>
+
+  <div class="empty" id="cat-empty" hidden>
+    <p style="margin:0 0 12px">No {cat.name.toLowerCase()} tool matches that search.</p>
+    <button class="btn ghost empty-btn" id="cat-reset" type="button">Reset search</button>
+  </div>
+
+  <section class="trust" aria-label={`Why use ToolsQube ${cat.name} tools`}>
+    {info.highlights.map((h) => (
+      <div class="trust-card" data-cat={cat.slug}>
+        <span class="trust-ico cat-trust-ico"><Icon name={h.icon} /></span>
+        <div><b>{h.title}</b><span>{h.text}</span></div>
+      </div>
+    ))}
+  </section>
+
+  <section class="other-cats-sec" aria-labelledby="other-cats-title">
+    <h2 class="sec" id="other-cats-title">Explore other categories</h2>
+    <div class="other-cats">
+      {othersCats.map((c) => {
+        const count = visibleTools.filter((t) => t.category === c.slug).length;
+        return (
+          <a class="bento-card" href={`/${c.slug}/`} data-cat={c.slug}>
+            <div class="bento-head">
+              <span class="bento-ico"><Icon name={c.slug} /></span>
+              <span class="bento-count">{count} {count === 1 ? 'tool' : 'tools'}</span>
+            </div>
+            <strong>{c.name} Tools</strong>
+            <span>{catDetails[c.slug].lead}</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
 </Layout>
+
+{list.length > 4 && (
+  <script>
+    const q = document.getElementById('cat-q') as HTMLInputElement | null;
+    const clearBtn = document.getElementById('cat-q-clear') as HTMLButtonElement | null;
+    const grid = document.getElementById('cat-grid');
+    const countEl = document.getElementById('cat-count');
+    const emptyBox = document.getElementById('cat-empty');
+    const resetBtn = document.getElementById('cat-reset');
+    if (q && grid) {
+      const tiles = [...grid.querySelectorAll<HTMLElement>('.tile')];
+      const chips = [...document.querySelectorAll<HTMLElement>('.cat-filter-wrap .chip')];
+      let activeSub = 'all';
+
+      const apply = () => {
+        const raw = q.value.trim();
+        const terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+        if (clearBtn) clearBtn.hidden = !raw;
+        let shown = 0;
+        tiles.forEach((t) => {
+          const subOk = activeSub === 'all' || t.dataset.sub === activeSub;
+          const text = t.dataset.text || '';
+          const ok = subOk && terms.every((w) => text.includes(w));
+          t.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        if (countEl) countEl.textContent = `Showing ${shown} of ${tiles.length} tools`;
+        if (emptyBox) emptyBox.hidden = shown > 0;
+      };
+
+      q.addEventListener('input', apply);
+      clearBtn?.addEventListener('click', () => { q.value = ''; apply(); q.focus(); });
+      chips.forEach((c) =>
+        c.addEventListener('click', () => {
+          activeSub = c.dataset.sub || 'all';
+          chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+          apply();
+        })
+      );
+      resetBtn?.addEventListener('click', () => {
+        q.value = '';
+        activeSub = 'all';
+        chips.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.sub === 'all')));
+        apply();
+      });
+    }
+  </script>
+)}

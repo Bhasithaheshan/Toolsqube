@@ -1,8 +1,27 @@
 ---
 import Icon from './Icon.astro';
-import { categories } from '../data/tools.js';
-const { tool } = Astro.props;
+import { categories, tools } from '../data/tools.js';
+
+const { tool, badge, subcat } = Astro.props;
 const cat = categories.find((c) => c.slug === tool.category);
+
+const aliases = tool.group
+  ? tools
+      .filter((t) => t.hidden && t.group === tool.group && t.category === tool.category)
+      .map((t) => `${t.title} ${t.slug.replace(/-/g, ' ')}`)
+      .join(' ')
+  : '';
+
+const searchText = [
+  tool.title,
+  tool.description,
+  tool.intro || '',
+  tool.slug.replace(/-/g, ' '),
+  cat?.name || '',
+  aliases,
+]
+  .join(' ')
+  .toLowerCase();
 
 function getToolIcon(slug: string, category: string): string {
   if (/collage|grid-maker|passport|border|round-image/.test(slug)) return 'collage';
@@ -24,10 +43,20 @@ function getToolIcon(slug: string, category: string): string {
 
 const iconName = getToolIcon(tool.slug, tool.category);
 ---
-<a class="tile" href={`/${tool.category}/${tool.slug}/`} data-cat={tool.category} data-text={`${tool.title} ${tool.description} ${cat?.name}`.toLowerCase()}>
+<a
+  class="tile"
+  href={`/${tool.category}/${tool.slug}/`}
+  data-cat={tool.category}
+  data-sub={subcat || undefined}
+  data-title={tool.title.toLowerCase()}
+  data-text={searchText}
+>
   <div class="tile-top">
     <span class="ico"><Icon name={iconName} /></span>
-    <span class="tag cat-tag">{cat?.name}</span>
+    <div class="tile-badges">
+      {badge && <span class={`tag status-tag ${badge === 'New' ? 'is-new' : 'is-pop'}`}>{badge}</span>}
+      <span class="tag cat-tag">{cat?.name}</span>
+    </div>
   </div>
   <b>{tool.title}</b>
   <small>{tool.description}</small>
