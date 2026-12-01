@@ -3,10 +3,36 @@ import Icon from './Icon.astro';
 import { categories } from '../data/tools.js';
 const { tool } = Astro.props;
 const cat = categories.find((c) => c.slug === tool.category);
+
+function getToolIcon(slug: string, category: string): string {
+  if (/collage|grid-maker|passport|border|round-image/.test(slug)) return 'collage';
+  if (/cut|split|crop|delete-pages|remove-blank/.test(slug)) return 'scissors';
+  if (/merge|join|combine|organizer|rearrange|reorder|pages-per-sheet|extract|add-blank|scan-to-pdf|images-to-pdf/.test(slug)) return 'layers';
+  if (/compress|resize/.test(slug)) return 'minimize';
+  if (/convert|to-jpg|to-png|to-webp|to-mp3|to-pdf|to-text|rotate|flip|reverse|loop/.test(slug)) return 'refresh';
+  if (/qr-code|barcode/.test(slug)) return 'qr';
+  if (/color|background/.test(slug)) return 'palette';
+  if (/compare|diff/.test(slug)) return 'compare';
+  if (/text|meme|watermark|signature|sign|header-footer|page-numbers|edit-pdf|fill-pdf/.test(slug)) return 'type';
+  if (/exif|gps|info|resolution|metadata/.test(slug)) return 'shield';
+  if (/base64|data-uri|favicon|ico/.test(slug)) return 'code';
+  if (/voice-recorder|ringtone/.test(slug)) return 'mic';
+  if (/vocal|karaoke|silence|transparent|remove-white|blur|pixelate|black-and-white|invert|sepia/.test(slug)) return 'wand';
+  if (/bass|volume|fade|speed|slow|reverb|brighten|photo-editor|mixer/.test(slug)) return 'sliders';
+  return category;
+}
+
+const iconName = getToolIcon(tool.slug, tool.category);
 ---
 <a class="tile" href={`/${tool.category}/${tool.slug}/`} data-cat={tool.category} data-text={`${tool.title} ${tool.description} ${cat?.name}`.toLowerCase()}>
-  <span class="ico"><Icon name={tool.category} /></span>
+  <div class="tile-top">
+    <span class="ico"><Icon name={iconName} /></span>
+    <span class="tag cat-tag">{cat?.name}</span>
+  </div>
   <b>{tool.title}</b>
   <small>{tool.description}</small>
-  <span class="meta"><span class="tag">{cat?.name}</span><span class="tag">Free</span></span>
+  <span class="meta">
+    <span class="tag free-tag">Free · In-browser</span>
+    <span class="tile-go" aria-hidden="true"><Icon name="arrowRight" /></span>
+  </span>
 </a>

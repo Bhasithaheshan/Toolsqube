@@ -31,7 +31,7 @@ const ld = [
 <Layout title={tool.seoTitle} description={tool.description} noindex={tool.hidden ?? false}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} is:inline></script>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">All tools</a><span>/</span><a href={`/${cat.slug}/`}>{cat.name}</a><span>/</span><span>{tool.title}</span></nav>
-  <div class="pagehead">
+  <div class="pagehead" data-cat={tool.category}>
     <span class="ico"><Icon name={tool.category} /></span>
     <div><h1>{tool.title}</h1><p>{tool.intro}</p></div>
   </div>

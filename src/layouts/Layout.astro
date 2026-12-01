@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { categories } from '../data/tools.js';
 import { site } from '../data/site.js';
-const { title, description = 'Free browser tools for audio and video. Your files never leave your device.', noindex = false } = Astro.props;
+const { title, description = 'Free browser tools for audio, video, image and PDF. Your files never leave your device.', noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
@@ -32,7 +32,7 @@ const ogImage = new URL('/og-image.png', site.url).href;
   <slot name="head" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <header class="site">
