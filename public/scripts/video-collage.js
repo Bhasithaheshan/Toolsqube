@@ -1,42 +1,43 @@
 (function () {
   'use strict';
 
-  /* ─── Layout Templates ─────────────────────────────────────────── */
+  /* ─── Layout Templates (9:16 Vertical Friendly + Classic) ──────── */
   var LAYOUTS = {
-    free:    { name: 'Free Arrange', cells: null },
-    full:    { name: 'Full',         cells: [{ x:0, y:0, w:1, h:1 }] },
-    lr:      { name: 'Left | Right', cells: [{ x:0, y:0, w:0.5, h:1 }, { x:0.5, y:0, w:0.5, h:1 }] },
-    tb:      { name: 'Top / Bot',    cells: [{ x:0, y:0, w:1, h:0.5 }, { x:0, y:0.5, w:1, h:0.5 }] },
-    '2x2':   { name: '2 × 2',       cells: [
+    free:      { name: 'Free Arrange', cells: null },
+    full:      { name: 'Full',         cells: [{ x:0, y:0, w:1, h:1 }] },
+    tb:        { name: 'Top / Bot',    cells: [{ x:0, y:0, w:1, h:0.5 }, { x:0, y:0.5, w:1, h:0.5 }] },
+    lr:        { name: 'Left | Right', cells: [{ x:0, y:0, w:0.5, h:1 }, { x:0.5, y:0, w:0.5, h:1 }] },
+    '3row':    { name: '3 Stack',      cells: [
+      { x:0, y:0, w:1, h:0.333 }, { x:0, y:0.333, w:1, h:0.334 }, { x:0, y:0.667, w:1, h:0.333 }
+    ]},
+    'big-top': { name: 'Big Top + 2',  cells: [
+      { x:0, y:0, w:1, h:0.6 }, { x:0, y:0.6, w:0.5, h:0.4 }, { x:0.5, y:0.6, w:0.5, h:0.4 }
+    ]},
+    'big-bot': { name: '2 + Big Bot',  cells: [
+      { x:0, y:0, w:0.5, h:0.4 }, { x:0.5, y:0, w:0.5, h:0.4 }, { x:0, y:0.4, w:1, h:0.6 }
+    ]},
+    '2x2':     { name: '2 × 2',        cells: [
       { x:0, y:0, w:0.5, h:0.5 }, { x:0.5, y:0, w:0.5, h:0.5 },
       { x:0, y:0.5, w:0.5, h:0.5 }, { x:0.5, y:0.5, w:0.5, h:0.5 }
     ]},
-    '3col':  { name: '3 Columns',   cells: [
+    '2x3':     { name: '2 × 3 Grid',   cells: [
+      { x:0, y:0,     w:0.5, h:0.333 }, { x:0.5, y:0,     w:0.5, h:0.333 },
+      { x:0, y:0.333, w:0.5, h:0.334 }, { x:0.5, y:0.333, w:0.5, h:0.334 },
+      { x:0, y:0.667, w:0.5, h:0.333 }, { x:0.5, y:0.667, w:0.5, h:0.333 }
+    ]},
+    '3col':    { name: '3 Columns',    cells: [
       { x:0, y:0, w:0.333, h:1 }, { x:0.333, y:0, w:0.334, h:1 }, { x:0.667, y:0, w:0.333, h:1 }
     ]},
-    '3row':  { name: '3 Rows',      cells: [
-      { x:0, y:0, w:1, h:0.333 }, { x:0, y:0.333, w:1, h:0.334 }, { x:0, y:0.667, w:1, h:0.333 }
-    ]},
-    'big-r': { name: 'Big + Right', cells: [
-      { x:0, y:0, w:0.65, h:1 }, { x:0.65, y:0, w:0.35, h:0.5 }, { x:0.65, y:0.5, w:0.35, h:0.5 }
-    ]},
-    'big-l': { name: 'Left + Big',  cells: [
-      { x:0, y:0, w:0.35, h:0.5 }, { x:0, y:0.5, w:0.35, h:0.5 }, { x:0.35, y:0, w:0.65, h:1 }
-    ]},
-    pip:     { name: 'Pic-in-Pic',  cells: [
-      { x:0, y:0, w:1, h:1 }, { x:0.65, y:0.65, w:0.33, h:0.33 }
-    ]},
-    '3x2':   { name: '3 × 2 Grid', cells: [
-      { x:0,     y:0,   w:0.333, h:0.5 }, { x:0.333, y:0,   w:0.334, h:0.5 }, { x:0.667, y:0,   w:0.333, h:0.5 },
-      { x:0,     y:0.5, w:0.333, h:0.5 }, { x:0.333, y:0.5, w:0.334, h:0.5 }, { x:0.667, y:0.5, w:0.333, h:0.5 }
+    pip:       { name: 'Pic-in-Pic',   cells: [
+      { x:0, y:0, w:1, h:1 }, { x:0.62, y:0.66, w:0.34, h:0.30 }
     ]}
   };
 
-  /* ─── State ────────────────────────────────────────────────────── */
+  /* ─── State (Default 9:16 Vertical) ────────────────────────────── */
   var state = {
-    layoutKey: 'free',
+    layoutKey: 'tb',
     gap: 8, radius: 0, bgColor: '#000000',
-    outW: 1280, outH: 720,
+    outW: 720, outH: 1280,
     photoDuration: 5,
     cells: [],       // grid mode
     freeItems: []    // free mode: {id,el,type,url,file,x,y,w,h,muted,selected,aspect}
@@ -45,17 +46,17 @@
   var rafId = null;
   var isRecording = false;
   var mediaRecorder = null;
+  var sharedAudioCtx = null;
 
   /* free-mode interaction */
   var freeInter = {
-    drag: null,     // item being dragged
+    drag: null,
     dragOx: 0, dragOy: 0,
-    resize: null,   // item being resized
-    resizeHandle: '',  // 'tl','tr','bl','br'
+    resize: null,
+    resizeHandle: '',
     resizeStartX: 0, resizeStartY: 0,
-    resizeStartItem: null   // {x,y,w,h} snapshot
+    resizeStartItem: null
   };
-  var HANDLE = 10; // px on canvas
 
   /* ─── Helpers ───────────────────────────────────────────────────── */
   function ce(tag, cls, html) {
@@ -66,6 +67,8 @@
   }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function isFree() { return state.layoutKey === 'free'; }
+  function getHandleDrawSize() { return Math.max(14, Math.round(Math.min(state.outW, state.outH) / 48)); }
+  function getHandleHitSize()  { return Math.max(22, Math.round(Math.min(state.outW, state.outH) / 28)); }
 
   /* ─── Build UI ──────────────────────────────────────────────────── */
   var root = document.getElementById('toolbox');
@@ -74,46 +77,67 @@
 
   /* Layout picker */
   var layoutSection = ce('div', 'vc-section');
-  layoutSection.innerHTML = '<h3 class="vc-label">Layout</h3>';
+  layoutSection.innerHTML = '<h3 class="vc-label">Layout (9:16 Vertical &amp; Free)</h3>';
   var layoutGrid = ce('div', 'vc-layout-grid');
-  Object.keys(LAYOUTS).forEach(function (key) {
-    var btn = ce('button', 'vc-layout-btn' + (key === state.layoutKey ? ' active' : ''));
-    btn.title = LAYOUTS[key].name;
-    btn.dataset.key = key;
-    if (key === 'free') {
-      btn.innerHTML = '<span class="vc-free-icon">✦</span>';
-    } else {
-      btn.appendChild(makeSvgThumb(LAYOUTS[key].cells));
-    }
-    var lbl = ce('span'); lbl.textContent = LAYOUTS[key].name;
-    btn.appendChild(lbl);
-    btn.addEventListener('click', function () {
-      state.layoutKey = key;
-      var prev = layoutGrid.querySelector('.vc-layout-btn.active');
-      if (prev) prev.classList.remove('active');
-      btn.classList.add('active');
-      applyLayout();
-    });
-    layoutGrid.appendChild(btn);
-  });
   layoutSection.appendChild(layoutGrid);
   root.appendChild(layoutSection);
+
+  function renderLayoutPicker() {
+    layoutGrid.innerHTML = '';
+    Object.keys(LAYOUTS).forEach(function (key) {
+      var btn = ce('button', 'vc-layout-btn' + (key === state.layoutKey ? ' active' : ''));
+      btn.title = LAYOUTS[key].name;
+      btn.dataset.key = key;
+      if (key === 'free') {
+        var icon = ce('span', 'vc-free-icon');
+        icon.textContent = '✦';
+        var dim = getThumbDims();
+        icon.style.width = dim.w + 'px';
+        icon.style.height = dim.h + 'px';
+        icon.style.lineHeight = dim.h + 'px';
+        btn.appendChild(icon);
+      } else {
+        btn.appendChild(makeSvgThumb(LAYOUTS[key].cells));
+      }
+      var lbl = ce('span'); lbl.textContent = LAYOUTS[key].name;
+      btn.appendChild(lbl);
+      btn.addEventListener('click', function () {
+        state.layoutKey = key;
+        var prev = layoutGrid.querySelector('.vc-layout-btn.active');
+        if (prev) prev.classList.remove('active');
+        btn.classList.add('active');
+        applyLayout();
+      });
+      layoutGrid.appendChild(btn);
+    });
+  }
 
   /* Global settings */
   var settingsRow = ce('div', 'vc-settings-row');
   settingsRow.innerHTML =
-    '<label>Output <select id="vc-size"><option value="1280x720">1280×720</option><option value="1920x1080">1920×1080</option><option value="1080x1080">1080×1080</option><option value="854x480">854×480</option><option value="640x360">640×360</option></select></label>' +
-    '<label id="vc-gap-wrap">Gap <input type="number" id="vc-gap" value="8" min="0" max="40" style="width:52px"> px</label>' +
+    '<label>Output <select id="vc-size">' +
+      '<option value="720x1280" selected>720×1280 (9:16 HD)</option>' +
+      '<option value="1080x1920">1080×1920 (9:16 Full HD)</option>' +
+      '<option value="540x960">540×960 (9:16 Fast)</option>' +
+      '<option value="1080x1080">1080×1080 (1:1 Square)</option>' +
+      '<option value="1080x1350">1080×1350 (4:5 Portrait)</option>' +
+      '<option value="1280x720">1280×720 (16:9 Landscape)</option>' +
+      '<option value="1920x1080">1920×1080 (16:9 Full HD)</option>' +
+    '</select></label>' +
+    '<label id="vc-gap-wrap">Gap <input type="number" id="vc-gap" value="8" min="0" max="60" style="width:52px"> px</label>' +
     '<label>Radius <input type="number" id="vc-radius" value="0" min="0" max="80" style="width:52px"> px</label>' +
     '<label>BG <input type="color" id="vc-bg" value="#000000"></label>' +
     '<label>Photo dur <input type="number" id="vc-photodur" value="5" min="1" max="300" style="width:52px"> s</label>';
   root.appendChild(settingsRow);
 
   document.getElementById('vc-size').addEventListener('change', function () {
+    var oldW = state.outW, oldH = state.outH;
     var parts = this.value.split('x');
     state.outW = +parts[0]; state.outH = +parts[1];
     canvas.width = state.outW; canvas.height = state.outH;
-    if (isFree()) repositionFreeItems();
+    canvas.style.aspectRatio = state.outW + ' / ' + state.outH;
+    repositionFreeItems(oldW, oldH);
+    renderLayoutPicker();
   });
   document.getElementById('vc-gap').addEventListener('input', function () { state.gap = +this.value || 0; });
   document.getElementById('vc-radius').addEventListener('input', function () { state.radius = +this.value || 0; });
@@ -158,6 +182,7 @@
   var canvasWrap = ce('div', 'vc-canvas-wrap');
   var canvas = document.createElement('canvas');
   canvas.width = state.outW; canvas.height = state.outH;
+  canvas.style.aspectRatio = state.outW + ' / ' + state.outH;
   canvas.className = 'vc-canvas';
   canvasWrap.appendChild(canvas);
   root.appendChild(canvasWrap);
@@ -173,24 +198,28 @@
   document.getElementById('vc-rec-btn').addEventListener('click', toggleRecord);
 
   injectCSS();
+  renderLayoutPicker();
 
   /* ─── Free Mode: add item ──────────────────────────────────────── */
   function addFreeItem(file) {
     var url = URL.createObjectURL(file);
     var type = file.type.startsWith('video') ? 'video' : 'image';
     var id = ++freeIdSeq;
+    var initW = Math.round(state.outW * 0.55);
     var item = {
       id: id, file: file, url: url, type: type, el: null,
-      x: 40 + (id * 20) % 200, y: 40 + (id * 20) % 150,
-      w: Math.round(state.outW * 0.45), h: Math.round(state.outH * 0.45),
+      x: Math.round((state.outW - initW) / 2) + ((id * 24) % 80 - 40),
+      y: Math.round(state.outH * 0.15) + ((id * 36) % 240),
+      w: initW, h: Math.round(initW * 0.75),
       muted: true, selected: false, aspect: 1
     };
     if (type === 'image') {
       var img = new Image();
       img.onload = function () {
-        item.aspect = img.naturalWidth / img.naturalHeight;
+        item.aspect = img.naturalWidth / img.naturalHeight || 1;
         item.h = Math.round(item.w / item.aspect);
         item.el = img;
+        renderFreeList();
       };
       img.src = url;
     } else {
@@ -217,7 +246,7 @@
       row.dataset.id = item.id;
 
       var thumb = ce('div', 'vc-free-thumb');
-      if (item.type === 'image' && item.el) {
+      if (item.type === 'image' && item.url) {
         thumb.style.backgroundImage = 'url(' + item.url + ')';
         thumb.style.backgroundSize = 'cover';
         thumb.style.backgroundPosition = 'center';
@@ -232,7 +261,6 @@
 
       var btns = ce('div', 'vc-free-btns');
 
-      /* Mute (video only) */
       if (item.type === 'video') {
         var muteBtn = ce('button', 'vc-mute-btn' + (item.muted ? ' muted' : ''));
         muteBtn.textContent = item.muted ? '🔇' : '🔊';
@@ -245,7 +273,6 @@
         btns.appendChild(muteBtn);
       }
 
-      /* Bring forward */
       if (idx < state.freeItems.length - 1) {
         var fwdBtn = ce('button', 'vc-small-btn');
         fwdBtn.textContent = '↑'; fwdBtn.title = 'Bring Forward';
@@ -256,7 +283,6 @@
         btns.appendChild(fwdBtn);
       }
 
-      /* Send back */
       if (idx > 0) {
         var bkBtn = ce('button', 'vc-small-btn');
         bkBtn.textContent = '↓'; bkBtn.title = 'Send Back';
@@ -267,7 +293,6 @@
         btns.appendChild(bkBtn);
       }
 
-      /* Remove */
       var rmBtn = ce('button', 'vc-small-btn vc-remove-btn');
       rmBtn.textContent = '✕'; rmBtn.title = 'Remove';
       rmBtn.addEventListener('click', (function (it) { return function () {
@@ -280,7 +305,6 @@
 
       row.appendChild(btns);
 
-      /* Click row to select */
       row.addEventListener('click', (function (it) { return function (e) {
         if (e.target.tagName === 'BUTTON') return;
         state.freeItems.forEach(function (x) { x.selected = false; });
@@ -292,13 +316,15 @@
     });
   }
 
-  function repositionFreeItems() {
-    /* Scale existing items to new canvas size proportionally */
+  function repositionFreeItems(oldW, oldH) {
+    if (!oldW || !oldH) return;
+    var sx = state.outW / oldW;
+    var sy = state.outH / oldH;
     state.freeItems.forEach(function (it) {
-      it.x = Math.round(it.x / 1280 * state.outW);
-      it.y = Math.round(it.y / 720 * state.outH);
-      it.w = Math.round(it.w / 1280 * state.outW);
-      it.h = Math.round(it.h / 720 * state.outH);
+      it.x = Math.round(it.x * sx);
+      it.y = Math.round(it.y * sy);
+      it.w = Math.round(it.w * sx);
+      it.h = Math.round(it.h * sy);
     });
   }
 
@@ -313,6 +339,7 @@
   }
 
   function getHandle(item, px, py) {
+    var hit = getHandleHitSize();
     var handles = {
       tl: { x: item.x,          y: item.y },
       tr: { x: item.x + item.w, y: item.y },
@@ -321,13 +348,12 @@
     };
     for (var k in handles) {
       var h = handles[k];
-      if (Math.abs(px - h.x) <= HANDLE && Math.abs(py - h.y) <= HANDLE) return k;
+      if (Math.abs(px - h.x) <= hit && Math.abs(py - h.y) <= hit) return k;
     }
     return null;
   }
 
   function hitFreeItem(px, py) {
-    /* top of stack = last in array */
     for (var i = state.freeItems.length - 1; i >= 0; i--) {
       var it = state.freeItems[i];
       if (px >= it.x && px <= it.x + it.w && py >= it.y && py <= it.y + it.h) return it;
@@ -335,14 +361,13 @@
     return null;
   }
 
-  /* ─── Free-mode mouse / touch ──────────────────────────────────── */
+  /* ─── Free-mode & Grid-mode mouse / touch ──────────────────────── */
   canvas.addEventListener('mousedown', onCanvasDown);
   canvas.addEventListener('touchstart', function (e) { e.preventDefault(); onCanvasDown(e); }, { passive: false });
 
   function onCanvasDown(e) {
     var p = canvasPoint(e);
     if (isFree()) {
-      /* Check selected item handles first */
       var sel = state.freeItems.filter(function (x) { return x.selected; })[0];
       if (sel) {
         var h = getHandle(sel, p.x, p.y);
@@ -367,7 +392,6 @@
         renderFreeList();
       }
     } else {
-      /* Grid mode pan */
       var layout = LAYOUTS[state.layoutKey];
       var nx = p.x / canvas.width, ny = p.y / canvas.height;
       var hitCell = null;
@@ -376,8 +400,9 @@
       });
       if (hitCell) {
         hitCell.dragging = true;
-        hitCell.dragSx = e.clientX || (e.touches && e.touches[0].clientX);
-        hitCell.dragSy = e.clientY || (e.touches && e.touches[0].clientY);
+        var t = e.touches ? e.touches[0] : e;
+        hitCell.dragSx = t.clientX;
+        hitCell.dragSy = t.clientY;
         hitCell.dragPx = hitCell.panX; hitCell.dragPy = hitCell.panY;
       }
     }
@@ -388,6 +413,7 @@
 
   function onMove(e) {
     if (isFree()) {
+      if (!freeInter.resize && !freeInter.drag) return;
       var p = canvasPoint(e);
       if (freeInter.resize) {
         var it = freeInter.resize;
@@ -410,15 +436,13 @@
         it2.y = p.y - freeInter.dragOy;
       }
     } else {
-      /* Grid mode pan */
       var r = canvas.getBoundingClientRect();
       var scaleX = canvas.width / r.width, scaleY = canvas.height / r.height;
+      var t = e.touches ? e.touches[0] : e;
       state.cells.forEach(function (cell) {
         if (!cell.dragging) return;
-        var cx = e.clientX || (e.touches && e.touches[0].clientX);
-        var cy = e.clientY || (e.touches && e.touches[0].clientY);
-        cell.panX = cell.dragPx + (cx - cell.dragSx) * scaleX;
-        cell.panY = cell.dragPy + (cy - cell.dragSy) * scaleY;
+        cell.panX = cell.dragPx + (t.clientX - cell.dragSx) * scaleX;
+        cell.panY = cell.dragPy + (t.clientY - cell.dragSy) * scaleY;
       });
     }
   }
@@ -430,7 +454,7 @@
     state.cells.forEach(function (c) { c.dragging = false; });
   }
 
-  /* Scroll to zoom — free mode zooms selected item, grid mode zooms hovered cell */
+  /* Scroll to zoom */
   canvas.addEventListener('wheel', function (e) {
     e.preventDefault();
     var p = canvasPoint(e);
@@ -447,7 +471,7 @@
       var layout = LAYOUTS[state.layoutKey];
       var nx = p.x / canvas.width, ny = p.y / canvas.height;
       layout.cells.forEach(function (d, i) {
-        if (nx >= d.x && nx <= d.x+d.w && ny >= d.y && ny <= d.y+d.h) {
+        if (nx >= d.x && nx <= d.x+d.w && ny >= d.y && ny <= d.y+d.h && state.cells[i]) {
           state.cells[i].zoom = clamp((state.cells[i].zoom || 1) * factor, 0.2, 10);
         }
       });
@@ -569,14 +593,13 @@
     context.fillRect(0, 0, W, H);
 
     if (isFree()) {
-      /* Draw free items */
+      var hDraw = getHandleDrawSize();
       state.freeItems.forEach(function (item) {
         if (!item.el) return;
         var x = item.x, y = item.y, w = item.w, h = item.h;
         context.save();
         roundRect(context, x, y, w, h, state.radius);
         context.clip();
-        /* Cover fit */
         var src = item.el;
         var sw = src.videoWidth || src.naturalWidth || src.width || 1;
         var sh = src.videoHeight || src.naturalHeight || src.height || 1;
@@ -586,29 +609,46 @@
         try { context.drawImage(src, dx, dy, dw, dh); } catch(ex){}
         context.restore();
 
-        /* Selection overlay (preview only) */
         if (withOverlays && item.selected) {
           context.save();
           context.strokeStyle = '#6366f1';
-          context.lineWidth = 2;
+          context.lineWidth = Math.max(2, Math.round(W / 250));
           context.strokeRect(x, y, w, h);
-          /* Handles */
           [[x,y],[x+w,y],[x,y+h],[x+w,y+h]].forEach(function(pt) {
             context.fillStyle = '#6366f1';
-            context.fillRect(pt[0]-HANDLE/2, pt[1]-HANDLE/2, HANDLE, HANDLE);
+            context.fillRect(pt[0] - hDraw/2, pt[1] - hDraw/2, hDraw, hDraw);
           });
           context.restore();
         }
       });
     } else {
-      /* Grid mode */
       var layout = LAYOUTS[state.layoutKey];
       var gap = state.gap;
       layout.cells.forEach(function (d, idx) {
         var cell = state.cells[idx];
-        if (!cell || !cell.el) return;
+        if (!cell) return;
         var cx = d.x*W+gap, cy = d.y*H+gap, cw = d.w*W-gap*2, ch = d.h*H-gap*2;
         if (cw <= 0 || ch <= 0) return;
+
+        if (!cell.el) {
+          if (withOverlays) {
+            context.save();
+            roundRect(context, cx, cy, cw, ch, state.radius);
+            context.fillStyle = '#111827';
+            context.fill();
+            context.strokeStyle = '#2d3748';
+            context.lineWidth = 2;
+            context.stroke();
+            context.fillStyle = '#718096';
+            context.font = 'bold ' + Math.max(16, Math.round(W / 24)) + 'px sans-serif';
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            context.fillText('Cell ' + (idx + 1), cx + cw / 2, cy + ch / 2);
+            context.restore();
+          }
+          return;
+        }
+
         context.save();
         roundRect(context, cx, cy, cw, ch, state.radius);
         context.clip();
@@ -651,21 +691,32 @@
     expCanvas.width = state.outW; expCanvas.height = state.outH;
     var expCtx = expCanvas.getContext('2d');
 
-    /* Audio */
-    var audioCtx = null, audioDest = null, hasAudio = false;
+    /* Audio (reuse single AudioContext + cached MediaElementAudioSourceNode) */
+    var audioDest = null, hasAudio = false, connectedNodes = [];
     try {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      audioDest = audioCtx.createMediaStreamDestination();
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(function(){});
+      }
+      audioDest = sharedAudioCtx.createMediaStreamDestination();
       items.forEach(function (it) {
-        if (it.type === 'video' && !it.muted && it.el) {
+        if (it.type === 'video' && it.el) {
           try {
-            var src = audioCtx.createMediaElementSource(it.el);
-            src.connect(audioDest); src.connect(audioCtx.destination);
-            hasAudio = true;
+            if (!it.el._vcAudioSrc) {
+              it.el._vcAudioSrc = sharedAudioCtx.createMediaElementSource(it.el);
+              it.el._vcAudioSrc.connect(sharedAudioCtx.destination);
+            }
+            if (!it.muted) {
+              it.el._vcAudioSrc.connect(audioDest);
+              connectedNodes.push(it.el._vcAudioSrc);
+              hasAudio = true;
+            }
           } catch(ex){}
         }
       });
-    } catch(ex){ audioCtx = null; }
+    } catch(ex){ audioDest = null; }
 
     /* Rewind & play videos */
     items.forEach(function (it) {
@@ -674,7 +725,7 @@
 
     var videoStream = expCanvas.captureStream(30);
     var stream = videoStream;
-    if (audioCtx && hasAudio && audioDest) {
+    if (hasAudio && audioDest) {
       var aTrack = audioDest.stream.getAudioTracks()[0];
       if (aTrack) stream = new MediaStream([videoStream.getVideoTracks()[0], aTrack]);
     }
@@ -686,14 +737,16 @@
     var chunks = [];
     mediaRecorder.ondataavailable = function (e) { if (e.data.size > 0) chunks.push(e.data); };
     mediaRecorder.onstop = function () {
+      connectedNodes.forEach(function (node) {
+        try { node.disconnect(audioDest); } catch(ex){}
+      });
       var blob = new Blob(chunks, { type: 'video/webm' });
       var url = URL.createObjectURL(blob);
       var mb = (blob.size/1048576).toFixed(2);
       document.getElementById('vc-result').innerHTML =
-        '<div style="margin-top:12px;padding:12px;background:#1a1a2e;border-radius:8px;">' +
-        '<video src="'+url+'" controls style="max-width:100%;border-radius:6px;display:block"></video>' +
-        '<div style="margin-top:8px;"><a href="'+url+'" download="collage.webm" style="background:#6366f1;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">⬇ Download WebM ('+mb+' MB)</a></div></div>';
-      if (audioCtx) audioCtx.close();
+        '<div style="margin-top:12px;padding:12px;background:#1a1a2e;border-radius:8px;text-align:center;">' +
+        '<video src="'+url+'" controls style="max-width:100%;max-height:70vh;border-radius:6px;display:block;margin:0 auto;"></video>' +
+        '<div style="margin-top:10px;"><a href="'+url+'" download="collage.webm" style="display:inline-block;background:#6366f1;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">⬇ Download WebM ('+mb+' MB)</a></div></div>';
       isRecording = false;
       document.getElementById('vc-rec-btn').textContent = '⏺ Record & Export';
       setStatus('');
@@ -727,19 +780,35 @@
 
   function setStatus(msg) { var el = document.getElementById('vc-rec-status'); if (el) el.textContent = msg; }
 
-  /* ─── SVG thumbs ────────────────────────────────────────────────── */
+  /* ─── SVG thumbs (matches selected output aspect ratio) ────────── */
+  function getThumbDims() {
+    if (state.outH > state.outW) {
+      var w = Math.max(26, Math.round(58 * (state.outW / state.outH)));
+      return { w: w, h: 58 };
+    }
+    if (state.outW > state.outH) {
+      var h = Math.max(26, Math.round(58 * (state.outH / state.outW)));
+      return { w: 58, h: h };
+    }
+    return { w: 46, h: 46 };
+  }
+
   function makeSvgThumb(cells) {
     var ns = 'http://www.w3.org/2000/svg';
+    var dim = getThumbDims();
     var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox','0 0 60 40'); svg.setAttribute('width','60'); svg.setAttribute('height','40');
-    var pad=2, gap=1.5;
+    svg.setAttribute('viewBox', '0 0 ' + dim.w + ' ' + dim.h);
+    svg.setAttribute('width', String(dim.w));
+    svg.setAttribute('height', String(dim.h));
+    var pad = 2, gap = 1.5;
     cells.forEach(function (d) {
-      var rect = document.createElementNS(ns,'rect');
-      rect.setAttribute('x', pad+d.x*(60-pad*2)+gap);
-      rect.setAttribute('y', pad+d.y*(40-pad*2)+gap);
-      rect.setAttribute('width', d.w*(60-pad*2)-gap*2);
-      rect.setAttribute('height', d.h*(40-pad*2)-gap*2);
-      rect.setAttribute('rx','2'); rect.setAttribute('fill','#6366f1');
+      var rect = document.createElementNS(ns, 'rect');
+      rect.setAttribute('x', pad + d.x * (dim.w - pad * 2) + gap);
+      rect.setAttribute('y', pad + d.y * (dim.h - pad * 2) + gap);
+      rect.setAttribute('width', Math.max(2, d.w * (dim.w - pad * 2) - gap * 2));
+      rect.setAttribute('height', Math.max(2, d.h * (dim.h - pad * 2) - gap * 2));
+      rect.setAttribute('rx', '2');
+      rect.setAttribute('fill', '#6366f1');
       svg.appendChild(rect);
     });
     return svg;
@@ -754,10 +823,10 @@
       '.vc-section{margin-bottom:20px}',
       '.vc-label{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#a0aec0;margin:0 0 10px}',
       '.vc-layout-grid{display:flex;flex-wrap:wrap;gap:8px}',
-      '.vc-layout-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border:2px solid #2d3748;border-radius:8px;background:#1a202c;cursor:pointer;color:#e2e8f0;font-size:11px;transition:border-color .15s}',
+      '.vc-layout-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 10px;border:2px solid #2d3748;border-radius:8px;background:#1a202c;cursor:pointer;color:#e2e8f0;font-size:11px;transition:border-color .15s}',
       '.vc-layout-btn:hover{border-color:#6366f1}',
       '.vc-layout-btn.active{border-color:#6366f1;background:#2d2f52}',
-      '.vc-free-icon{font-size:22px;line-height:40px;display:block;width:60px;text-align:center;color:#6366f1}',
+      '.vc-free-icon{font-size:22px;display:block;text-align:center;color:#6366f1}',
       '.vc-settings-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:16px;font-size:13px}',
       '.vc-settings-row label{display:flex;align-items:center;gap:6px}',
       '.vc-settings-row select,.vc-settings-row input[type=number]{background:#1a202c;border:1px solid #4a5568;border-radius:4px;color:#e2e8f0;padding:3px 6px}',
@@ -784,12 +853,12 @@
       '.vc-small-btn{background:transparent;border:1px solid #4a5568;border-radius:6px;padding:3px 8px;font-size:12px;color:#a0aec0;cursor:pointer}',
       '.vc-small-btn:hover{border-color:#718096;color:#e2e8f0}',
       '.vc-remove-btn{color:#fc8181 !important;border-color:#c53030 !important}',
-      '.vc-canvas-wrap{width:100%;margin-bottom:16px}',
-      '.vc-canvas{width:100%;border-radius:8px;display:block;cursor:crosshair;border:2px solid #2d3748;background:#000;touch-action:none}',
+      '.vc-canvas-wrap{width:100%;display:flex;justify-content:center;align-items:center;background:#0d1117;border:1px solid #2d3748;border-radius:10px;padding:12px;margin-bottom:16px}',
+      '.vc-canvas{max-width:100%;max-height:74vh;width:auto;height:auto;border-radius:6px;display:block;cursor:crosshair;border:2px solid #2d3748;background:#000;touch-action:none}',
       '.vc-export-section{display:flex;flex-direction:column;gap:10px}',
       '.vc-btn-primary{background:#e53e3e;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:15px;font-weight:700;cursor:pointer}',
       '.vc-btn-primary:hover{background:#c53030}',
-      '#vc-rec-status{font-size:13px;color:#f6ad55}',
+      '#vc-rec-status{font-size:13px;color:#f6ad55}'
     ].join('');
     document.head.appendChild(style);
   }
