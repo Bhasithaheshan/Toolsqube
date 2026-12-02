@@ -2579,5 +2579,25 @@ var newVideoTools = [
       { q: 'How long is the exported video?', a: 'The duration matches the longest video in the collage. If all cells have photos, you can set the duration yourself.' },
     ],
   },
+  {
+    category: 'video', script: 'photo-video-maker.js',
+    slug: 'photo-to-video-maker',
+    title: 'Photo to Video Slideshow Maker',
+    description: 'Turn photos into a 9:16 slideshow video with trending transitions. Arrange slide order, set total seconds, preview and download. Free, runs in your browser.',
+    seoTitle: 'Photo to Video Slideshow Maker Online (9:16 Reels & TikTok) | Free',
+    intro: 'Combine your photos into a smooth 9:16 vertical slideshow video with trending transitions. Drag to arrange play order, enter total video seconds (time splits equally per photo), and export right in your browser.',
+    howTo: [
+      'Click or drop your photos to add them, then drag or use arrows to set the play order (#1, #2, #3...).',
+      'Enter the total video duration in seconds (each photo gets equal time) and pick a transition style.',
+      'Preview the slideshow, then click Export 9:16 Video to render and download it.',
+    ],
+    faq: [
+      privacyQ,
+      { q: 'How is each photo duration calculated?', a: 'The total video length in seconds is divided equally across all your photos. For example, 15 seconds with 5 photos shows each photo for 3 seconds.' },
+      { q: 'Can I rearrange the order of photos?', a: 'Yes. Drag and drop any slide card or use the up and down arrow buttons to change which photo plays first, second, third, and so on.' },
+      { q: 'What size and format is the exported video?', a: 'The default size is 9:16 vertical (720x1280 or 1080x1920) for Reels, Shorts, and TikTok, exported as a WebM video file.' },
+      { q: 'What happens if my photos are landscape or square?', a: 'Smart Fit automatically places a blurred backdrop behind your photo so nothing important gets cropped out in 9:16, or you can switch to Fill Screen.' },
+    ],
+  },
 ];
 export const tools = [...baseTools, ...newImageTools, ...newVideoTools, ...pdfTools, ...sizeTools];

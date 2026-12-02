@@ -12,6 +12,7 @@ export const popularByCategory: Record<string, string[]> = {
     'audio-converter',
   ],
   video: [
+    'photo-to-video-maker',
     'video-photo-collage-maker',
     'video-cutter',
   ],
@@ -36,12 +37,12 @@ export const popularByCategory: Record<string, string[]> = {
 export const popularSet = new Set(Object.values(popularByCategory).flat());
 
 export const recentAddedSlugs = [
+  'photo-to-video-maker',
   'video-photo-collage-maker',
   'qr-code-generator',
   'barcode-generator',
   'image-diff',
   'image-color-picker',
-  'add-background-to-image',
 ];
 
 export const recentSet = new Set(recentAddedSlugs);
@@ -91,8 +92,9 @@ export function getToolSearchText(tool: (typeof tools)[number]): string {
 }
 
 const workflowNext: Record<string, string[]> = {
-  'video-photo-collage-maker': ['video-cutter', 'audio-cutter', 'audio-mixer', 'photo-collage-maker', 'image-resizer', 'image-compressor'],
-  'video-cutter': ['video-photo-collage-maker', 'audio-converter', 'audio-cutter', 'audio-mixer', 'photo-collage-maker', 'image-compressor'],
+  'photo-to-video-maker': ['video-photo-collage-maker', 'video-cutter', 'photo-collage-maker', 'image-resizer', 'image-compressor', 'audio-cutter'],
+  'video-photo-collage-maker': ['photo-to-video-maker', 'video-cutter', 'audio-cutter', 'audio-mixer', 'photo-collage-maker', 'image-resizer'],
+  'video-cutter': ['photo-to-video-maker', 'video-photo-collage-maker', 'audio-converter', 'audio-cutter', 'audio-mixer', 'image-compressor'],
   'audio-splitter': ['audio-cutter', 'audio-joiner', 'audio-converter', 'audio-volume-booster', 'silence-remover', 'ringtone-maker'],
   'audio-cutter': ['audio-joiner', 'audio-fade-in-out', 'audio-converter', 'ringtone-maker', 'audio-volume-booster', 'bass-booster'],
   'image-compressor': ['image-resizer', 'image-converter', 'crop-image', 'add-watermark-to-image', 'exif-viewer-remover', 'images-to-pdf'],
