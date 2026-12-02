@@ -2575,8 +2575,8 @@ var newVideoTools = [
       { q: 'Is my media uploaded anywhere?', a: 'No. Everything runs in your browser. Your files are never sent to ToolsQube or any server.' },
       { q: 'Can I mix photos and videos?', a: 'Yes. Each cell can hold either a photo or a video. Photos stay on screen for the full duration of the export.' },
       { q: 'Can I mute one video but keep another?', a: 'Yes. Each cell with a video has its own mute button. Only unmuted videos are included in the exported audio.' },
-      { q: 'What format is the exported video?', a: 'WebM, which plays in Chrome, Edge and Firefox. For other formats, convert the file with a video tool.' },
-      { q: 'How long is the exported video?', a: 'The duration matches the longest video in the collage. If all cells have photos, you can set the duration yourself.' },
+      { q: 'What format is the exported collage?', a: 'If your collage includes at least one video, it exports as an MP4 video (or WebM if your browser does not support MP4 recording). If your collage has only photos, it exports instantly as a PNG or JPG image.' },
+      { q: 'How long is the exported video?', a: 'The duration matches the longest video in the collage. Photo-only collages export directly as an image.' },
     ],
   },
   {

@@ -386,8 +386,7 @@
     '</select></label>' +
     '<label id="vc-gap-wrap">Gap <input type="number" id="vc-gap" value="8" min="0" max="60" style="width:52px"> px</label>' +
     '<label>Radius <input type="number" id="vc-radius" value="0" min="0" max="80" style="width:52px"> px</label>' +
-    '<label>BG <input type="color" id="vc-bg" value="#000000"></label>' +
-    '<label>Photo dur <input type="number" id="vc-photodur" value="5" min="1" max="300" style="width:52px"> s</label>';
+    '<label>BG <input type="color" id="vc-bg" value="#000000"></label>';
   root.appendChild(settingsRow);
 
   document.getElementById('vc-size').addEventListener('change', function () {
@@ -406,7 +405,6 @@
   document.getElementById('vc-gap').addEventListener('input', function () { state.gap = +this.value || 0; });
   document.getElementById('vc-radius').addEventListener('input', function () { state.radius = +this.value || 0; });
   document.getElementById('vc-bg').addEventListener('input', function () { state.bgColor = this.value; });
-  document.getElementById('vc-photodur').addEventListener('input', function () { state.photoDuration = +this.value || 5; });
 
   /* Free-mode toolbar */
   var freeToolbar = ce('div', 'vc-free-toolbar');
@@ -532,6 +530,7 @@
   /* ─── Free Mode: render list panel ────────────────────────────── */
   function renderFreeList() {
     freeList.innerHTML = '';
+    updateExportBtnLabel();
     if (state.freeItems.length === 0) return;
     state.freeItems.forEach(function (item, idx) {
       var row = ce('div', 'vc-free-row' + (item.selected ? ' selected' : ''));
@@ -799,12 +798,14 @@
       state.cells = newCells;
       renderSlots();
     }
+    updateExportBtnLabel();
     startPreviewLoop();
   }
 
   /* ─── Grid slots UI ────────────────────────────────────────────── */
   function renderSlots() {
     slotContainer.innerHTML = '';
+    updateExportBtnLabel();
     state.cells.forEach(function (cell, idx) {
       var card = ce('div', 'vc-slot-card');
       card.innerHTML = '<div class="vc-slot-num">Cell ' + (idx + 1) + '</div>';
@@ -957,31 +958,87 @@
     ctx2.quadraticCurveTo(x,y,x+r2,y); ctx2.closePath();
   }
 
-  /* ─── Record & Export ──────────────────────────────────────────── */
+  /* ─── Export (MP4 when >= 1 video, Image when photos only) ────── */
+  function hasAnyVideo() {
+    var items = isFree() ? state.freeItems : state.cells;
+    return items.some(function (it) { return it.type === 'video' && it.el; });
+  }
+
+  function updateExportBtnLabel() {
+    var btn = document.getElementById('vc-rec-btn');
+    if (!btn) return;
+    if (isRecording) {
+      btn.textContent = '⏹ Stop Recording';
+    } else if (hasAnyVideo()) {
+      btn.textContent = '🎬 Export Video (MP4)';
+    } else {
+      btn.textContent = '🖼️ Export Image (PNG / JPG)';
+    }
+  }
+
   function toggleRecord() { isRecording ? stopRecord() : startRecord(); }
+
+  function exportAsImage(expCanvas) {
+    setStatus('Rendering image...');
+    expCanvas.toBlob(function (pngBlob) {
+      if (!pngBlob) {
+        showVcError('Could not export collage image.');
+        setStatus('');
+        return;
+      }
+      var pngUrl = URL.createObjectURL(pngBlob);
+      var pngMb = (pngBlob.size / 1048576).toFixed(2);
+      var jpgLinkHtml = '';
+      expCanvas.toBlob(function (jpgBlob) {
+        if (jpgBlob) {
+          var jpgUrl = URL.createObjectURL(jpgBlob);
+          var jpgMb = (jpgBlob.size / 1048576).toFixed(2);
+          jpgLinkHtml = '<a href="' + jpgUrl + '" download="collage.jpg" style="display:inline-block;background:#0f766e;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">⬇ Download JPG (' + jpgMb + ' MB)</a>';
+        }
+        document.getElementById('vc-result').innerHTML =
+          '<div style="margin-top:12px;padding:12px;background:#1a1a2e;border-radius:8px;text-align:center;">' +
+          '<img src="' + pngUrl + '" alt="Exported collage" style="max-width:100%;max-height:70vh;border-radius:6px;display:block;margin:0 auto;">' +
+          '<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">' +
+          '<a href="' + pngUrl + '" download="collage.png" style="display:inline-block;background:#6366f1;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">⬇ Download PNG (' + pngMb + ' MB)</a>' +
+          jpgLinkHtml +
+          '</div></div>';
+        setStatus('Image ready!');
+        if (window.TQ) window.TQ.markUsed();
+      }, 'image/jpeg', 0.93);
+    }, 'image/png');
+  }
 
   function startRecord() {
     clearVcError();
+    var items = isFree() ? state.freeItems : state.cells;
+    var hasMedia = items.some(function (it) { return !!it.el; });
+    if (!hasMedia) {
+      showVcError('Please add at least one photo or video to the collage before exporting.');
+      return;
+    }
+
+    var expCanvas = document.createElement('canvas');
+    expCanvas.width = state.outW; expCanvas.height = state.outH;
+    var expCtx = expCanvas.getContext('2d');
+    drawFrame(expCtx, state.outW, state.outH, false);
+
+    /* Photos only -> instant Image output */
+    if (!hasAnyVideo()) {
+      exportAsImage(expCanvas);
+      return;
+    }
+
     if (!window.MediaRecorder) {
       showVcError('Video export requires MediaRecorder, which is not supported in this browser. Please try Chrome, Edge, or Firefox.');
       return;
     }
-    var items = isFree() ? state.freeItems : state.cells;
-    var hasMedia = items.some(function (it) { return !!it.el; });
-    if (!hasMedia) {
-      showVcError('Please add at least one photo or video to the collage before recording.');
-      return;
-    }
+
     var maxDur = 0;
     items.forEach(function (it) {
       var el = it.el;
       if (el && el.tagName === 'VIDEO' && isFinite(el.duration)) maxDur = Math.max(maxDur, el.duration);
     });
     var totalMs = maxDur > 0 ? maxDur * 1000 : state.photoDuration * 1000;
-
-    var expCanvas = document.createElement('canvas');
-    expCanvas.width = state.outW; expCanvas.height = state.outH;
-    var expCtx = expCanvas.getContext('2d');
 
     var audioDest = null, hasAudio = false, connectedNodes = [];
     try {
@@ -1020,36 +1077,74 @@
       if (aTrack) stream = new MediaStream([videoStream.getVideoTracks()[0], aTrack]);
     }
 
-    var mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus'
-      : MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus') ? 'video/webm;codecs=vp8,opus' : 'video/webm';
+    var candidates = hasAudio
+      ? [
+          'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+          'video/mp4;codecs=avc1,mp4a.40.2',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm'
+        ]
+      : [
+          'video/mp4;codecs=avc1.42E01E',
+          'video/mp4;codecs=avc1',
+          'video/mp4',
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm'
+        ];
+    var mime = '';
+    for (var m = 0; m < candidates.length; m++) {
+      if (MediaRecorder.isTypeSupported(candidates[m])) { mime = candidates[m]; break; }
+    }
 
-    mediaRecorder = new MediaRecorder(stream, { mimeType: mime });
+    try {
+      mediaRecorder = mime
+        ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 })
+        : new MediaRecorder(stream);
+    } catch (err) {
+      try {
+        mediaRecorder = new MediaRecorder(stream);
+      } catch (err2) {
+        showVcError('Could not start video recording in this browser. Try Chrome or Edge.');
+        return;
+      }
+    }
+
     var chunks = [];
     mediaRecorder.ondataavailable = function (e) { if (e.data.size > 0) chunks.push(e.data); };
     mediaRecorder.onstop = function () {
       connectedNodes.forEach(function (node) {
         try { node.disconnect(audioDest); } catch(ex){}
       });
-      var blob = new Blob(chunks, { type: 'video/webm' });
+      var actualMime = (mediaRecorder.mimeType || mime || 'video/webm').toLowerCase();
+      var isMp4 = actualMime.indexOf('mp4') !== -1;
+      var ext = isMp4 ? 'mp4' : 'webm';
+      var label = isMp4 ? 'MP4' : 'WebM';
+      var blob = new Blob(chunks, { type: isMp4 ? 'video/mp4' : 'video/webm' });
       var url = URL.createObjectURL(blob);
       var mb = (blob.size/1048576).toFixed(2);
+      var noteHtml = isMp4 ? '' : '<p style="margin:8px 0 0;font-size:12px;color:#f6ad55;">Your current browser does not support native MP4 recording, so it exported as WebM. Use Chrome or Edge for MP4.</p>';
       document.getElementById('vc-result').innerHTML =
         '<div style="margin-top:12px;padding:12px;background:#1a1a2e;border-radius:8px;text-align:center;">' +
-        '<video src="'+url+'" controls style="max-width:100%;max-height:70vh;border-radius:6px;display:block;margin:0 auto;"></video>' +
-        '<div style="margin-top:10px;"><a href="'+url+'" download="collage.webm" style="display:inline-block;background:#6366f1;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">⬇ Download WebM ('+mb+' MB)</a></div></div>';
+        '<video src="'+url+'" controls playsinline style="max-width:100%;max-height:70vh;border-radius:6px;display:block;margin:0 auto;"></video>' +
+        '<div style="margin-top:10px;"><a href="'+url+'" download="collage.'+ext+'" style="display:inline-block;background:#6366f1;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;">⬇ Download '+label+' ('+mb+' MB)</a></div>' +
+        noteHtml + '</div>';
       isRecording = false;
-      document.getElementById('vc-rec-btn').textContent = '⏺ Record & Export';
+      updateExportBtnLabel();
       setStatus('');
+      if (window.TQ) window.TQ.markUsed();
       cancelAnimationFrame(rafId); rafId = null; startPreviewLoop();
     };
 
     function drawExp() { if (!isRecording) return; drawFrame(expCtx, state.outW, state.outH, false); requestAnimationFrame(drawExp); }
 
     isRecording = true;
-    document.getElementById('vc-rec-btn').textContent = '⏹ Stop Recording';
+    updateExportBtnLabel();
     var progEl = document.getElementById('vc-rec-prog');
     if (progEl) { progEl.value = 0; progEl.hidden = false; }
-    mediaRecorder.start(100); drawExp();
+    mediaRecorder.start(120); drawExp();
 
     var elapsed = 0, interval = 200;
     var timer = setInterval(function () {
@@ -1058,7 +1153,7 @@
       var pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
       if (progEl) progEl.value = pct;
       var rem = Math.ceil((totalMs - elapsed) / 1000);
-      setStatus('Recording... ' + pct + '% (' + (rem > 0 ? rem + 's remaining' : 'finishing') + ')');
+      setStatus('Recording MP4... ' + pct + '% (' + (rem > 0 ? rem + 's remaining' : 'finishing') + ')');
       if (elapsed >= totalMs) { clearInterval(timer); stopRecord(); }
     }, interval);
   }
@@ -1070,7 +1165,7 @@
     if (progEl) progEl.hidden = true;
     var items = isFree() ? state.freeItems : state.cells;
     items.forEach(function (it) { if (it.type === 'video' && it.el) it.el.pause(); });
-    document.getElementById('vc-rec-btn').textContent = '⏺ Record & Export';
+    updateExportBtnLabel();
     setStatus('Processing...');
   }
 
